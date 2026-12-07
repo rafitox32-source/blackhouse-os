@@ -339,6 +339,38 @@
             align-items: center;
             justify-content: center;
             flex-direction: column;
+            overflow-y: auto;
+            padding: 20px 0;
+            box-sizing: border-box;
+        }
+
+        .login-layout {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 920px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .login-novedades-card {
+            width: 390px;
+            max-width: 90%;
+            background: rgba(10, 10, 16, 0.92);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(124, 58, 237, 0.35);
+            border-radius: 22px;
+            padding: 26px 24px;
+            box-shadow: 0 0 36px rgba(124, 58, 237, 0.16);
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.8s ease-out;
+            box-sizing: border-box;
         }
 
         #login-screen::after {
@@ -1949,7 +1981,7 @@
         style="position:fixed; bottom:6px; left:0; right:0; text-align:center; z-index:100000; color:#666; font-size:11px; font-weight:600; letter-spacing:1px; pointer-events:none;">
         Cargando versión...</div>
     <div id="login-screen">
-
+        <div class="login-layout">
         <div class="login-card">
             <div style="position:absolute; top: 15px; right: 20px; z-index: 9999;">
                 <select id="lang-selector-app" onchange="setLanguage(this.value)"
@@ -2130,6 +2162,22 @@
                 <button class="bh-btn-white" style="width:100%; margin-top: 10px;" onclick="ocultarRegistro()">← Volver
                     al Login</button>
             </div>
+        </div>
+
+        <div id="login-novedades-card" class="login-novedades-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:18px;">🚀</span>
+                    <h3 style="margin:0; font-size:16px; color:white; font-weight:700;">Novedades</h3>
+                    <span id="login-novedades-ver" style="font-size:11px; background:rgba(124,58,237,0.25); border:1px solid rgba(124,58,237,0.5); color:#d8b4fe; padding:2px 8px; border-radius:999px; font-weight:700;"></span>
+                </div>
+                <button type="button" id="btn-toggle-novedades" onclick="toggleNovedadesLogin()"
+                    style="background:transparent; border:1px solid #333; color:#aaa; font-size:11px; padding:3px 9px; border-radius:6px; cursor:pointer;">Ocultar</button>
+            </div>
+            <div id="login-novedades-lista" style="max-height:420px; overflow-y:auto; text-align:left; padding-right:4px;">
+                <div style="color:#888; font-size:12.5px; text-align:center; padding:24px 10px;">Cargando actualizaciones recientes...</div>
+            </div>
+        </div>
         </div>
     </div>
 
@@ -3394,6 +3442,9 @@
                         </div>
                         <select id="filtro-subcategoria" class="bh-input" style="display:none; max-width: 200px; background: #1a1a1a; color: white;" onchange="renderizarProductosFiltrados()">
                         </select>
+                        <select id="inv-filtro-tienda" class="bh-input" style="display:none; max-width: 210px; background: #1a1a1a; color: white;" onchange="filtrarInventarioPorTienda()">
+                        </select>
+                        <span id="inv-tienda-badge" style="display:none; align-items:center; padding:6px 12px; border-radius:8px; background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.35); color:#c4b5fd; font-size:12px; font-weight:600; white-space:nowrap;"></span>
                         <button class="bh-btn-purple" style="background:#f59e0b; white-space:nowrap; font-size:13px;"
                             onclick="abrirReponerStock()" title="Qué se agotó o está por agotarse, por categoría">
                             🛒 Reponer Stock
@@ -3446,6 +3497,10 @@
                                 </select>
                             </div>
                             <!-- ================================================= -->
+                            <div class="input-group" id="grupo-reg-tienda" style="display:none;">
+                                <label>Local / Almacén</label>
+                                <select id="reg-tienda" class="bh-input" style="background:#222; color:white;"></select>
+                            </div>
                             <div class="input-group"><label>SKU / Código</label><input type="text"
                                     id="reg-sku" class="bh-input" placeholder="Ej: MIC-SAM-A54-001 (opcional)"></div>
                             <div class="input-group"><label>Nombre del Producto</label><input type="text"
@@ -3886,6 +3941,25 @@
                                         Cambios</button>
                                 </div>
 
+                                <div class="bh-card" style="margin-top: 16px;">
+                                    <h3 style="margin-top:0; margin-bottom:8px;">🏬 Almacén e Inventario por Local</h3>
+                                    <p style="font-size:12.5px; color:#aaa; margin:0 0 14px 0; line-height:1.5;">
+                                        Activa esta opción si tu negocio tiene varios locales/talleres y cada uno debe manejar su propio inventario independiente.
+                                    </p>
+                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; padding:10px 12px; border-radius:10px; background:rgba(124,58,237,0.08); border:1px solid rgba(124,58,237,0.3); margin-bottom:14px;">
+                                        <input type="checkbox" id="conf-empresa-inv-por-tienda" style="width:auto; margin:0;">
+                                        <span style="font-size:13.5px; font-weight:600; color:white;">Usar inventario separado para cada local / tienda</span>
+                                    </label>
+                                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+                                        <span style="font-size:12.5px; color:#aaa;">Locales registrados:</span>
+                                        <span id="empresa-tiendas-resumen" style="display:flex; gap:6px; flex-wrap:wrap;"></span>
+                                    </div>
+                                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                                        <input type="text" id="empresa-nueva-tienda" class="bh-input" placeholder="Nuevo local (ej: Sucursal Norte)" style="max-width:240px;">
+                                        <button type="button" class="bh-btn-white" onclick="crearTiendaDesdeEmpresa()">+ Agregar Local</button>
+                                        <button type="button" class="bh-btn-purple" style="margin-left:auto;" onclick="guardarConfigInventarioTienda()">Guardar Almacén</button>
+                                    </div>
+                                </div>
 
                             </div>
                             <div id="conf-personalizacion" class="config-section">
@@ -4512,6 +4586,28 @@
                 <button class="bh-btn-white" onclick="cerrarModalCliente()">Cancelar</button>
                 <button class="bh-btn-purple" id="modal-cliente-guardar" onclick="guardarCliente()">Guardar
                     Cliente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cambio de PC (control de 1 PC simultánea / máx 2 cambios) -->
+    <div id="modal-cambio-pc" class="modal-overlay">
+        <div class="modal-content" style="width: 430px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <h2 style="margin:0; font-size:18px;">💻 Usuario vinculado a otra PC</h2>
+                <button type="button" onclick="cerrarModalCambioPc()"
+                    style="background:transparent; border:none; color:#aaa; font-size:20px; cursor:pointer;">✖</button>
+            </div>
+            <p id="cambio-pc-texto" style="color:#d4d4d8; font-size:13.5px; line-height:1.5; margin:0 0 12px 0;">
+                Este usuario está vinculado a otra computadora.
+            </p>
+            <div style="background:rgba(124,58,237,0.1); border:1px solid rgba(124,58,237,0.35); border-radius:8px; padding:10px 12px; font-size:12.5px; color:#c4b5fd; margin-bottom:16px;">
+                Cambios de PC disponibles: <strong id="cambio-pc-restantes">2 de 2</strong><br>
+                <span style="color:#a1a1aa;">Si confirmas el cambio, se cerrará automáticamente la sesión en la PC anterior.</span>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button type="button" class="bh-btn-white" onclick="cerrarModalCambioPc()">Cancelar</button>
+                <button type="button" class="bh-btn-purple" onclick="confirmarCambioPcLogin()">Cambiar a esta PC</button>
             </div>
         </div>
     </div>
@@ -6156,6 +6252,7 @@
         let intentandoAutoLogin = false;
 
         document.addEventListener('DOMContentLoaded', () => {
+            if (isElectron) ipcRenderer.send('obtener-novedades');
             const tokenGuardado = localStorage.getItem('sessionToken');
             if (tokenGuardado && isElectron) {
                 intentandoAutoLogin = true;
@@ -6165,6 +6262,44 @@
                 ipcRenderer.send('iniciar-sesion-token', { token: tokenGuardado });
             }
         });
+
+        function toggleNovedadesLogin() {
+            const lista = document.getElementById('login-novedades-lista');
+            const btn = document.getElementById('btn-toggle-novedades');
+            if (!lista || !btn) return;
+            const oculto = lista.style.display === 'none';
+            lista.style.display = oculto ? 'block' : 'none';
+            btn.innerText = oculto ? 'Ocultar' : 'Mostrar';
+        }
+
+        if (typeof ipcRenderer !== 'undefined' && ipcRenderer && typeof ipcRenderer.on === 'function') {
+            ipcRenderer.on('novedades-respuesta', (e, data) => {
+                const verEl = document.getElementById('login-novedades-ver');
+                const listaEl = document.getElementById('login-novedades-lista');
+                if (verEl && data && data.versionActual) {
+                    verEl.innerText = `v${data.versionActual}`;
+                }
+                if (!listaEl) return;
+                const items = (data && Array.isArray(data.novedades)) ? data.novedades : [];
+                if (!items.length) {
+                    listaEl.innerHTML = '<div style="color:#777; font-size:12px; text-align:center; padding:20px;">Sin novedades registradas.</div>';
+                    return;
+                }
+                const escN = s => String(s == null ? '' : s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+                listaEl.innerHTML = items.map((n, idx) => `
+                    <div style="padding:11px 12px; border-radius:12px; margin-bottom:10px; background:${idx === 0 ? 'rgba(124,58,237,0.12)' : 'rgba(255,255,255,0.03)'}; border:1px solid ${idx === 0 ? 'rgba(124,58,237,0.45)' : 'rgba(255,255,255,0.08)'};">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                            <span style="font-weight:700; font-size:12.5px; color:${idx === 0 ? '#d8b4fe' : '#e4e4e7'};">v${escN(n.version)}${idx === 0 ? ' · Nueva' : ''}</span>
+                            <span style="font-size:11px; color:#888;">${escN(n.fecha || '')}</span>
+                        </div>
+                        <div style="font-weight:600; font-size:12.5px; color:#fff; margin-bottom:6px;">${escN(n.titulo || '')}</div>
+                        <ul style="margin:0; padding-left:16px; color:#b4b4c0; font-size:11.8px; line-height:1.45;">
+                            ${(Array.isArray(n.cambios) ? n.cambios : []).map(c => `<li style="margin-bottom:3px;">${escN(c)}</li>`).join('')}
+                        </ul>
+                    </div>
+                `).join('');
+            });
+        }
 
         async function iniciarSesion() {
             const u = document.getElementById('user-login').value.trim();
@@ -6229,6 +6364,9 @@
                     localStorage.setItem('userNickname', res.nickname);
                     localStorage.setItem('miEmpresaId', res.empresa_id);
                     localStorage.setItem('userRol', res.rol);
+                    localStorage.setItem('miTiendaId', res.tienda_id ? String(res.tienda_id) : '');
+                    window.miTiendaId = res.tienda_id || null;
+                    window.inventarioPorTienda = !!res.inventario_por_tienda;
                     if (res.avatar) localStorage.setItem('userAvatar', res.avatar);
                     if (res.sessionToken) {
                         localStorage.setItem('sessionToken', res.sessionToken);
@@ -6247,6 +6385,9 @@
                     }
 
                     showToast(intentandoAutoLogin ? "Sesión restaurada" : "Acceso concedido", "success");
+                    if (res.cambioPcRealizado) {
+                        showToast(`PC vinculada. Cambios de PC restantes: ${res.cambiosPcRestantes ?? 0}`, "info");
+                    }
 
                     document.getElementById('login-screen').style.display = 'none';
                     document.getElementById('app-content').style.display = 'flex';
@@ -6266,11 +6407,68 @@
                     const loginSection = document.getElementById('login-section');
                     if (loginSection) loginSection.style.opacity = '1';
                     document.getElementById('login-error').innerText = '';
+                } else if (res.requiereCambioPc) {
+                    abrirModalCambioPc(res);
                 } else {
                     document.getElementById('login-error').innerText = res.msg;
                     showToast(res.msg, 'danger');
                 }
             }
+        });
+
+        let _datosPendientesCambioPc = null;
+
+        function abrirModalCambioPc(res) {
+            const u = document.getElementById('user-login')?.value.trim() || '';
+            const p = document.getElementById('pass-login')?.value.trim() || '';
+            const recordar = document.getElementById('chk-recordar-sesion')?.checked || false;
+            _datosPendientesCambioPc = { usuario: u, password: p, recordar };
+
+            const textoEl = document.getElementById('cambio-pc-texto');
+            const restEl = document.getElementById('cambio-pc-restantes');
+            if (textoEl) {
+                const pcNombre = res.pcActual || 'otra PC';
+                textoEl.innerText = `Este usuario está vinculado actualmente a "${pcNombre}". ¿Deseas mover tu acceso a esta PC?`;
+            }
+            if (restEl) {
+                restEl.innerText = `${res.cambiosRestantes ?? 0} de ${res.maxCambios ?? 2}`;
+            }
+            const modal = document.getElementById('modal-cambio-pc');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        function cerrarModalCambioPc() {
+            _datosPendientesCambioPc = null;
+            const modal = document.getElementById('modal-cambio-pc');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function confirmarCambioPcLogin() {
+            const datos = _datosPendientesCambioPc;
+            cerrarModalCambioPc();
+            if (!datos || !datos.usuario || !datos.password) return;
+            const btnMain = document.querySelector('button[onclick="iniciarSesion()"]');
+            if (btnMain) {
+                btnMain.disabled = true;
+                btnMain.innerText = "Cambiando PC...";
+                btnMain.style.opacity = "0.7";
+            }
+            ipcRenderer.send('iniciar-sesion', { ...datos, confirmarCambioPc: true });
+        }
+
+        ipcRenderer.on('sesion-expulsada', (e, data) => {
+            ['sessionToken', 'usuarioLogin', 'usuarioLoginTemp', 'userNickname', 'userRol',
+             'miEmpresaId', 'userAvatar', 'recordarTemp'].forEach(k => localStorage.removeItem(k));
+            const msg = (data && data.msg) || 'Tu sesión se cerró porque este usuario inició sesión en otra PC.';
+            const appEl = document.getElementById('app-content');
+            const loginEl = document.getElementById('login-screen');
+            const loginSection = document.getElementById('login-section');
+            const errEl = document.getElementById('login-error');
+            if (appEl) appEl.style.display = 'none';
+            if (loginEl) loginEl.style.display = 'flex';
+            if (loginSection) loginSection.style.opacity = '1';
+            if (errEl) errEl.innerText = msg;
+            showToast(msg, 'danger');
         });
 
         ipcRenderer.on('resultado-2fa', (e, res) => {
@@ -6360,6 +6558,7 @@
             const empId = localStorage.getItem('miEmpresaId');
             if (empId && empId !== 'null' && empId !== 'undefined' && typeof ipcRenderer !== 'undefined') {
                 ipcRenderer.send('pedir-datos-empresa', { id: empId });
+                ipcRenderer.send('obtener-tiendas');
             }
         }
 
@@ -6506,9 +6705,16 @@
                 ipcRenderer.send('listar-pedidos-accesorios-pendientes');
             }
             if (id === 'inventario' && !window.isDemoMode) {
-                ipcRenderer.send('obtener-productos');
+                ipcRenderer.send('obtener-tiendas');
+                const filtroT = document.getElementById('inv-filtro-tienda');
+                ipcRenderer.send('obtener-productos', { tiendaId: filtroT ? filtroT.value : 'todas' });
                 ipcRenderer.send('obtener-subcategorias-custom');
                 ipcRenderer.send('obtener-grupos-compatibilidad');
+                if (typeof actualizarControlesTiendaInventario === 'function') actualizarControlesTiendaInventario();
+            }
+            if (id === 'agregar-producto-view' && !window.isDemoMode) {
+                ipcRenderer.send('obtener-tiendas');
+                if (typeof actualizarControlesTiendaInventario === 'function') actualizarControlesTiendaInventario();
             }
             if (id === 'ventas-view' && !window.isDemoMode) {
                 ipcRenderer.send('obtener-productos');
@@ -7047,6 +7253,10 @@
             setChk('tk-opt-ruc', 'ruc');
             setChk('tk-opt-direccion', 'direccion');
             setChk('tk-opt-telefono', 'telefono');
+            const chkInvTienda = document.getElementById('conf-empresa-inv-por-tienda');
+            if (chkInvTienda) chkInvTienda.checked = !!data.inventario_por_tienda;
+            window.inventarioPorTienda = !!data.inventario_por_tienda;
+            if (typeof actualizarControlesTiendaInventario === 'function') actualizarControlesTiendaInventario();
             // Refrescar el logo del formulario y la vista previa del ticket.
             if (typeof sincronizarLogoDesdeUrl === 'function') sincronizarLogoDesdeUrl();
             if (typeof renderTicketPreview === 'function') renderTicketPreview();
@@ -7343,6 +7553,12 @@
                 }
             }
             
+            const tiendaEl = document.getElementById('reg-tienda');
+            const grupoTienda = document.getElementById('grupo-reg-tienda');
+            if (grupoTienda && grupoTienda.style.display !== 'none' && tiendaEl && tiendaEl.value) {
+                data.tienda_id = Number(tiendaEl.value);
+            }
+
             ipcRenderer.send('nuevo-producto-sql', data);
             
             // Restablecer botón en 2 segundos por si acaso
@@ -8907,7 +9123,87 @@
             todasLasTiendas = rows || [];
             renderTiendasChips();
             renderTablaUsuarios();
+            actualizarControlesTiendaInventario();
         });
+
+        function actualizarControlesTiendaInventario() {
+            const activo = !!window.inventarioPorTienda;
+            const rol = localStorage.getItem('userRol') || '';
+            const miTiendaId = window.miTiendaId || (localStorage.getItem('miTiendaId') ? Number(localStorage.getItem('miTiendaId')) : null);
+
+            const resumenEl = document.getElementById('empresa-tiendas-resumen');
+            if (resumenEl) {
+                resumenEl.innerHTML = todasLasTiendas.length
+                    ? todasLasTiendas.map(t => `<span style="background:rgba(124,58,237,0.18); border:1px solid rgba(124,58,237,0.4); color:#d8b4fe; padding:3px 10px; border-radius:999px; font-size:12px;">🏬 ${t.nombre}</span>`).join('')
+                    : '<span style="color:#777; font-size:12px;">Ningún local creado aún.</span>';
+            }
+
+            const filtroEl = document.getElementById('inv-filtro-tienda');
+            const badgeEl = document.getElementById('inv-tienda-badge');
+            if (filtroEl && badgeEl) {
+                if (!activo) {
+                    filtroEl.style.display = 'none';
+                    badgeEl.style.display = 'none';
+                } else if (rol === 'dueno') {
+                    const prev = filtroEl.value || 'todas';
+                    filtroEl.innerHTML = '<option value="todas">🏬 Todos los locales</option><option value="general">📦 Almacén General</option>' +
+                        todasLasTiendas.map(t => `<option value="${t.id}">🏬 ${t.nombre}</option>`).join('');
+                    filtroEl.value = [...filtroEl.options].some(o => o.value === prev) ? prev : 'todas';
+                    filtroEl.style.display = 'inline-block';
+                    badgeEl.style.display = 'none';
+                } else {
+                    filtroEl.style.display = 'none';
+                    const tObj = todasLasTiendas.find(t => String(t.id) === String(miTiendaId));
+                    badgeEl.innerText = tObj ? `🏬 Local: ${tObj.nombre}` : '🏬 Sin local asignado';
+                    badgeEl.style.display = 'inline-flex';
+                }
+            }
+
+            const grupoReg = document.getElementById('grupo-reg-tienda');
+            const regTienda = document.getElementById('reg-tienda');
+            if (grupoReg && regTienda) {
+                if (!activo) {
+                    grupoReg.style.display = 'none';
+                } else {
+                    grupoReg.style.display = 'block';
+                    if (rol === 'dueno') {
+                        const filtroActual = filtroEl ? filtroEl.value : 'todas';
+                        regTienda.disabled = false;
+                        regTienda.innerHTML = '<option value="">📦 Almacén General</option>' +
+                            todasLasTiendas.map(t => `<option value="${t.id}">🏬 ${t.nombre}</option>`).join('');
+                        if (filtroActual && filtroActual !== 'todas' && filtroActual !== 'general') {
+                            regTienda.value = filtroActual;
+                        }
+                    } else {
+                        const tObj = todasLasTiendas.find(t => String(t.id) === String(miTiendaId));
+                        regTienda.innerHTML = `<option value="${miTiendaId || ''}">${tObj ? '🏬 ' + tObj.nombre : '📦 Almacén General'}</option>`;
+                        regTienda.disabled = true;
+                    }
+                }
+            }
+        }
+
+        function filtrarInventarioPorTienda() {
+            const filtroEl = document.getElementById('inv-filtro-tienda');
+            ipcRenderer.send('obtener-productos', { tiendaId: filtroEl ? filtroEl.value : 'todas' });
+        }
+
+        function crearTiendaDesdeEmpresa() {
+            const inp = document.getElementById('empresa-nueva-tienda');
+            const nombre = (inp?.value || '').trim();
+            if (!nombre) return showToast('Escribe el nombre del local', 'warning');
+            ipcRenderer.send('crear-tienda', { nombre });
+            if (inp) inp.value = '';
+        }
+
+        function guardarConfigInventarioTienda() {
+            const empresaId = localStorage.getItem('miEmpresaId');
+            if (!empresaId || empresaId === 'null' || empresaId === 'undefined') {
+                return showToast('Vuelve a iniciar sesión para guardar cambios.', 'danger');
+            }
+            const activo = !!document.getElementById('conf-empresa-inv-por-tienda')?.checked;
+            ipcRenderer.send('guardar-datos-empresa', { id: empresaId, inventario_por_tienda: activo });
+        }
 
         function asignarTiendaUsuario(id, tiendaId) {
             ipcRenderer.send('asignar-tienda-usuario', { id, tienda_id: tiendaId ? parseInt(tiendaId) : null });
@@ -9400,7 +9696,8 @@
                 razon_social: razonSocial,
                 ruc: ruc,
                 direccion: direccion,
-                telefono: telefono
+                telefono: telefono,
+                inventario_por_tienda: !!document.getElementById('conf-empresa-inv-por-tienda')?.checked
             };
 
             ipcRenderer.send('guardar-datos-empresa', data);
@@ -9408,6 +9705,11 @@
 
         ipcRenderer.on('resultado-datos-empresa', (e, res) => {
             if (res.success) {
+                if (res.inventario_por_tienda !== undefined) {
+                    window.inventarioPorTienda = !!res.inventario_por_tienda;
+                    actualizarControlesTiendaInventario();
+                    ipcRenderer.send('obtener-productos', { tiendaId: document.getElementById('inv-filtro-tienda')?.value || 'todas' });
+                }
                 showToast("Datos de la empresa guardados con éxito", "success");
             } else {
                 showToast("Error al guardar: " + res.msg, "danger");
@@ -16564,9 +16866,16 @@
                     catText = '🛡️ Mica';
                 }
 
+                const tiendaObj = (window.inventarioPorTienda && p.tienda_id && typeof todasLasTiendas !== 'undefined')
+                    ? todasLasTiendas.find(t => String(t.id) === String(p.tienda_id))
+                    : null;
+                const badgeTienda = window.inventarioPorTienda
+                    ? `<span style="font-size:10px; background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.35); color:#c4b5fd; padding:2px 6px; border-radius:4px; margin-left:6px;">🏬 ${tiendaObj ? tiendaObj.nombre : 'General'}</span>`
+                    : '';
+
                 return `<tr>
                     <td style="font-weight:600; color:white;">
-                        ${p.nombre}
+                        ${p.nombre}${badgeTienda}
                         ${p.costo_por_confirmar ? '<span style="font-size:10px; background:rgba(239, 68, 68, 0.1); border:1px solid rgba(239, 68, 68, 0.5); color:#ef4444; padding:2px 6px; border-radius:4px; margin-left:8px;" title="Costo base proviene de múltiples proveedores y requiere verificación.">⚠️ Revisar costo</span>' : ''}
                     </td>
                     <td><span style="font-size:11px; background:${badgeColor}22; border:1px solid ${badgeColor}44; color:${badgeColor}; padding:3px 10px; border-radius:20px; font-weight:bold;">${catText}</span></td>

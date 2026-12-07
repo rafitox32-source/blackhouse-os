@@ -10,6 +10,8 @@ const OpenAI = require('openai');
 const bcrypt = require('bcryptjs');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const crypto = require('crypto');
+const os = require('os');
+const { execFileSync } = require('child_process');
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || '');
 
@@ -88,6 +90,193 @@ async function emitirTokenSesion(usuarioId) {
         return null;
     }
     return data;
+}
+
+// === CONTROL DE 1 PC POR USUARIO, MÁXIMO 2 CAMBIOS Y SESIÓN ÚNICA SIMULTÁNEA ===
+let pcIdentidadCache = null;
+let usuarioIdActual = null;
+let sesionPcIdActual = null;
+let heartbeatPcTimer = null;
+let tiendaUsuarioActual = null;
+let inventarioPorTiendaActual = false;
+
+async function cargarContextoTiendaUsuario(usuarioId, empId) {
+    tiendaUsuarioActual = null;
+    inventarioPorTiendaActual = false;
+    try {
+        if (usuarioId) {
+            const { data: u } = await supabase.from('usuarios').select('tienda_id').eq('id', usuarioId).single();
+            if (u && u.tienda_id) tiendaUsuarioActual = u.tienda_id;
+        }
+    } catch (e) { /* columna opcional */ }
+    try {
+        if (empId) {
+            const { data: emp } = await supabase.from('empresas').select('inventario_por_tienda').eq('id', empId).single();
+            if (emp && emp.inventario_por_tienda !== undefined) {
+                inventarioPorTiendaActual = !!emp.inventario_por_tienda;
+            }
+        }
+    } catch (e) { /* columna opcional hasta aplicar migración 038 */ }
+}
+
+ipcMain.on('obtener-novedades', async (event) => {
+    let novedadesLocales = [];
+    try {
+        const ruta = path.join(__dirname, 'novedades.json');
+        if (fs.existsSync(ruta)) {
+            const parsed = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+            if (Array.isArray(parsed)) novedadesLocales = parsed;
+        }
+    } catch (e) { /* ignorar error leyendo novedades locales */ }
+
+    let novedadesFinales = novedadesLocales;
+    try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 2500);
+        const resp = await fetch('https://raw.githubusercontent.com/rafitox32-source/blackhouse-os/main/novedades.json', {
+            signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+            const remotas = await resp.json();
+            if (Array.isArray(remotas) && remotas.length > 0) {
+                novedadesFinales = remotas;
+            }
+        }
+    } catch (e) { /* sin internet o sin novedades remotas: usa locales */ }
+
+    event.reply('novedades-respuesta', {
+        versionActual: app.getVersion(),
+        novedades: novedadesFinales
+    });
+});
+
+function obtenerIdentidadPc() {
+    if (pcIdentidadCache) return pcIdentidadCache;
+
+    let rawId = '';
+    if (process.platform === 'win32') {
+        try {
+            const out = execFileSync(
+                'reg',
+                ['query', 'HKLM\\SOFTWARE\\Microsoft\\Cryptography', '/v', 'MachineGuid'],
+                { encoding: 'utf8', timeout: 2000, windowsHide: true }
+            );
+            const m = out.match(/MachineGuid\s+REG_\w+\s+([^\r\n]+)/i);
+            if (m && m[1]) rawId = m[1].trim();
+        } catch (e) { /* fallback abajo */ }
+    }
+
+    if (!rawId) {
+        const rutaFallback = path.join(app.getPath('userData'), 'bh_pc_id.json');
+        try {
+            const guardado = JSON.parse(fs.readFileSync(rutaFallback, 'utf8'));
+            if (guardado && guardado.id) rawId = guardado.id;
+        } catch (e) { /* aún no existía */ }
+        if (!rawId) {
+            const ifaces = os.networkInterfaces();
+            const mac = Object.values(ifaces).flat()
+                .find(n => n && !n.internal && n.mac && n.mac !== '00:00:00:00:00:00')?.mac || '';
+            rawId = `${os.hostname()}|${os.platform()}|${os.arch()}|${mac || crypto.randomUUID()}`;
+            try { fs.writeFileSync(rutaFallback, JSON.stringify({ id: rawId })); } catch (e) {}
+        }
+    }
+
+    const pcId = crypto.createHash('sha256').update(`bh-pc:${rawId}`).digest('hex');
+    const pcNombre = os.hostname() || 'PC';
+    pcIdentidadCache = { pcId, pcNombre };
+    return pcIdentidadCache;
+}
+
+function esRpcPcNoDisponible(error) {
+    if (!error) return false;
+    const msg = String(error.message || '');
+    return error.code === 'PGRST202' || error.code === '42883' ||
+        /Could not find the function|does not exist/i.test(msg);
+}
+
+async function validarYActivarPc(usuarioId, confirmarCambio = false) {
+    const sesionId = crypto.randomUUID();
+    const { pcId, pcNombre } = obtenerIdentidadPc();
+    try {
+        const { data, error } = await supabase.rpc('verificar_y_activar_pc', {
+            p_usuario_id: usuarioId,
+            p_pc_id: pcId,
+            p_pc_nombre: pcNombre,
+            p_sesion_id: sesionId,
+            p_confirmar_cambio: !!confirmarCambio
+        });
+        if (error) {
+            if (esRpcPcNoDisponible(error)) {
+                console.warn('[Control PC] Migración 037 aún no aplicada en Supabase; acceso normal.');
+                return { ok: true, omitido: true, sesionId };
+            }
+            console.warn('[Control PC] Error verificando PC:', error.message);
+            return { ok: true, omitido: true, sesionId };
+        }
+        return { ...(data || { ok: true }), sesionId };
+    } catch (e) {
+        console.warn('[Control PC] Excepción verificando PC:', e.message);
+        return { ok: true, omitido: true, sesionId };
+    }
+}
+
+function detenerHeartbeatPc() {
+    if (heartbeatPcTimer) {
+        clearInterval(heartbeatPcTimer);
+        heartbeatPcTimer = null;
+    }
+}
+
+function iniciarHeartbeatPc(webContents) {
+    detenerHeartbeatPc();
+    if (!usuarioIdActual || !sesionPcIdActual) return;
+
+    const { pcId } = obtenerIdentidadPc();
+    heartbeatPcTimer = setInterval(async () => {
+        if (!usuarioIdActual || !sesionPcIdActual) {
+            detenerHeartbeatPc();
+            return;
+        }
+        try {
+            const { data, error } = await supabase.rpc('heartbeat_sesion_pc', {
+                p_usuario_id: usuarioIdActual,
+                p_pc_id: pcId,
+                p_sesion_id: sesionPcIdActual
+            });
+            if (error || !data) return; // ante caída puntual de red o sin migración, no expulsar
+            if (data.ok === false) {
+                detenerHeartbeatPc();
+                empresaActual = null;
+                rolActual = null;
+                usuarioActual = null;
+                usuarioIdActual = null;
+                sesionPcIdActual = null;
+                tiendaUsuarioActual = null;
+                inventarioPorTiendaActual = false;
+                usoModelosSincronizado = false;
+                try { await supabase.auth.signOut(); } catch (e) {}
+                borrarRefreshAuth();
+                if (webContents && !webContents.isDestroyed()) {
+                    webContents.send('sesion-expulsada', {
+                        msg: data.motivo || 'Tu sesión se cerró porque este usuario inició sesión en otra PC.'
+                    });
+                }
+            }
+        } catch (e) { /* ignorar error transitorio de red */ }
+    }, 20000);
+}
+
+async function liberarSesionPcActual() {
+    detenerHeartbeatPc();
+    const uid = usuarioIdActual;
+    const sid = sesionPcIdActual;
+    usuarioIdActual = null;
+    sesionPcIdActual = null;
+    if (!uid || !sid) return;
+    try {
+        await supabase.rpc('liberar_sesion_pc', { p_usuario_id: uid, p_sesion_id: sid });
+    } catch (e) { /* no bloquear cierre */ }
 }
 
 const fs = require('fs');
@@ -172,6 +361,8 @@ const otpMemoryCache = new Map(); // Fallback en memoria si faltan columnas de b
 const CANALES_SIN_ACTIVIDAD = new Set([
     // Autenticación: no hay empresaActual todavía (se descartarían solos) y son sensibles.
     'iniciar-sesion', 'iniciar-sesion-token', 'verificar-2fa', 'cerrar-sesion-token', 'sincronizar-password-recuperada',
+    // Novedades en pantalla de login (antes de iniciar sesión).
+    'obtener-novedades',
     // Polling frecuente: no aportan al historial y lo inundarían de ruido.
     'listar-pedidos-accesorios-pendientes',
     // Se registra aparte, como error, no como actividad (ver más abajo).
@@ -787,6 +978,20 @@ ipcMain.on('iniciar-sesion', async (event, data) => {
             return event.reply('login-respuesta', { success: false, msg: (res && res.msg) || 'No se pudo iniciar sesión' });
         }
 
+        const pcRes = await validarYActivarPc(res.id, !!(data && data.confirmarCambioPc));
+        if (!pcRes.ok) {
+            console.warn('Login bloqueado por control de PC:', pcRes.msg);
+            return event.reply('login-respuesta', {
+                success: false,
+                msg: pcRes.msg || 'Acceso restringido a la PC autorizada.',
+                codigo: pcRes.codigo || 'PC_BLOQUEADA',
+                pcActual: pcRes.pc_actual || '',
+                cambiosRestantes: pcRes.cambios_restantes ?? 0,
+                maxCambios: pcRes.max_cambios ?? 2,
+                requiereCambioPc: pcRes.codigo === 'REQUIERE_CAMBIO_PC'
+            });
+        }
+
         // Sesión de Supabase Auth: es la que le dice al RLS quién pregunta. Sin ella, con la
         // clave pública, el programa entraría pero no vería ningún dato.
         const sesion = await abrirSesionAuth(res.usuario, data.password);
@@ -799,6 +1004,10 @@ ipcMain.on('iniciar-sesion', async (event, data) => {
         empresaActual = res.empresa_id;
         rolActual = res.rol;
         usuarioActual = res.usuario;
+        usuarioIdActual = res.id;
+        sesionPcIdActual = pcRes.sesionId;
+        await cargarContextoTiendaUsuario(res.id, res.empresa_id);
+        iniciarHeartbeatPc(event.sender);
 
         let sessionToken = null;
         if (data.recordar) {
@@ -810,10 +1019,14 @@ ipcMain.on('iniciar-sesion', async (event, data) => {
             usuario: res.usuario,
             rol: res.rol,
             empresa_id: res.empresa_id,
+            tienda_id: tiendaUsuarioActual,
+            inventario_por_tienda: inventarioPorTiendaActual,
             nombre_completo: res.nombre_completo || '',
             nickname: res.nickname || res.usuario,
             avatar: res.avatar || '',
-            sessionToken
+            sessionToken,
+            cambioPcRealizado: !!pcRes.cambio_realizado,
+            cambiosPcRestantes: pcRes.cambios_restantes
         });
 
     } catch (err) {
@@ -837,6 +1050,18 @@ ipcMain.on('iniciar-sesion-token', async (event, data) => {
             return event.reply('login-respuesta', { success: false, msg: (res && res.msg) || 'Sesión guardada no válida' });
         }
 
+        const pcRes = await validarYActivarPc(res.id, false);
+        if (!pcRes.ok) {
+            console.warn('Auto-login bloqueado por control de PC:', pcRes.msg);
+            try { await supabase.auth.signOut(); } catch (e) {}
+            borrarRefreshAuth();
+            return event.reply('login-respuesta', {
+                success: false,
+                msg: pcRes.msg || 'Esta sesión pertenece a otra PC.',
+                codigo: pcRes.codigo || 'PC_BLOQUEADA'
+            });
+        }
+
         // Aquí no hay contraseña que reusar, así que la sesión de Auth se recupera con el
         // refresh token que dejó el último login normal. Si ya caducó, se pide entrar a mano:
         // es preferible a dejar al usuario adentro sin poder ver nada.
@@ -858,12 +1083,18 @@ ipcMain.on('iniciar-sesion-token', async (event, data) => {
         empresaActual = res.empresa_id;
         rolActual = res.rol;
         usuarioActual = res.usuario;
+        usuarioIdActual = res.id;
+        sesionPcIdActual = pcRes.sesionId;
+        await cargarContextoTiendaUsuario(res.id, res.empresa_id);
+        iniciarHeartbeatPc(event.sender);
 
         event.reply('login-respuesta', {
             success: true,
             usuario: res.usuario,
             rol: res.rol,
             empresa_id: res.empresa_id,
+            tienda_id: tiendaUsuarioActual,
+            inventario_por_tienda: inventarioPorTiendaActual,
             nombre_completo: res.nombre_completo || '',
             nickname: res.nickname || res.usuario,
             avatar: res.avatar || '',
@@ -877,6 +1108,7 @@ ipcMain.on('iniciar-sesion-token', async (event, data) => {
 
 // === 2.0C CERRAR SESIÓN RECORDADA (invalida el token guardado) ===
 ipcMain.on('cerrar-sesion-token', async (event, data) => {
+    await liberarSesionPcActual();
     try {
         // Va por RPC porque esto puede pasar SIN sesion activa (desde la propia pantalla de
         // login). Con la clave publica el UPDATE directo quedaba bloqueado y el token
@@ -895,6 +1127,8 @@ ipcMain.on('cerrar-sesion-token', async (event, data) => {
     empresaActual = null;
     rolActual = null;
     usuarioActual = null;
+    tiendaUsuarioActual = null;
+    inventarioPorTiendaActual = false;
     usoModelosSincronizado = false;
 });
 
@@ -1181,10 +1415,14 @@ ipcMain.on('sugerir-stock-modelo', async (event, modelo) => {
         const buscadas = variantesDeModelo(modelo);
         if (!buscadas.length) return event.reply('stock-sugerido-modelo', []);
 
-        const { data: prods } = await supabase.from('productos')
+        let qSugerir = supabase.from('productos')
             .select('id, nombre, categoria, precio, stock, modelo_compatible')
             .eq('empresa_id', empresaActual)
             .gt('stock', 0);
+        if (inventarioPorTiendaActual && rolActual !== 'dueno' && tiendaUsuarioActual) {
+            qSugerir = qSugerir.eq('tienda_id', tiendaUsuarioActual);
+        }
+        const { data: prods } = await qSugerir;
 
         const coincide = (p) => variantesDeModelo(p.modelo_compatible || p.nombre, p.nombre)
             .some(a => buscadas.some(b => a.clave === b.clave && marcaCompatible(a.marca, b.marca)));
@@ -2238,8 +2476,19 @@ ipcMain.on('nuevo-producto-sql', async (event, prod) => {
         // Nuevos campos para Tienda Virtual
         if (prod.foto_url) insertData.foto_url = prod.foto_url;
         if (prod.detalle) insertData.detalle = prod.detalle;
+        if (inventarioPorTiendaActual) {
+            if (rolActual !== 'dueno' && tiendaUsuarioActual) {
+                insertData.tienda_id = tiendaUsuarioActual;
+            } else if (prod.tienda_id) {
+                insertData.tienda_id = Number(prod.tienda_id);
+            }
+        }
 
-        const { error } = await supabase.from('productos').insert([insertData]);
+        let { error } = await supabase.from('productos').insert([insertData]);
+        if (error && /tienda_id/i.test(error.message || '')) {
+            delete insertData.tienda_id;
+            ({ error } = await supabase.from('productos').insert([insertData]));
+        }
         if (error) throw error;
         event.reply('producto-guardado');
     } catch (e) {
@@ -2248,11 +2497,31 @@ ipcMain.on('nuevo-producto-sql', async (event, prod) => {
     }
 });
 
-ipcMain.on('obtener-productos', async (event) => {
-    const { data } = await supabase.from('productos')
+ipcMain.on('obtener-productos', async (event, filtros) => {
+    let q = supabase.from('productos')
         .select('*')
-        .eq('empresa_id', empresaActual)
-        .order('id', { ascending: false });
+        .eq('empresa_id', empresaActual);
+
+    if (inventarioPorTiendaActual) {
+        if (rolActual !== 'dueno' && tiendaUsuarioActual) {
+            q = q.eq('tienda_id', tiendaUsuarioActual);
+        } else if (rolActual === 'dueno' && filtros && filtros.tiendaId !== undefined && filtros.tiendaId !== '' && filtros.tiendaId !== 'todas') {
+            if (filtros.tiendaId === 'general' || filtros.tiendaId === 'null') {
+                q = q.is('tienda_id', null);
+            } else {
+                q = q.eq('tienda_id', Number(filtros.tiendaId));
+            }
+        }
+    }
+
+    const { data, error } = await q.order('id', { ascending: false });
+    if (error && /tienda_id/i.test(error.message || '')) {
+        const { data: fallback } = await supabase.from('productos')
+            .select('*')
+            .eq('empresa_id', empresaActual)
+            .order('id', { ascending: false });
+        return event.reply('lista-de-productos', fallback || []);
+    }
     event.reply('lista-de-productos', data || []);
 });
 
@@ -2799,6 +3068,13 @@ ipcMain.on('importar-excel-inventario', async (event, payload) => {
                         sku: skuFinal,
                         empresa_id: empresaActual
                     };
+                    if (inventarioPorTiendaActual) {
+                        if (rolActual !== 'dueno' && tiendaUsuarioActual) {
+                            insertData.tienda_id = tiendaUsuarioActual;
+                        } else if (payload && payload.tienda_id) {
+                            insertData.tienda_id = Number(payload.tienda_id);
+                        }
+                    }
                     
                     if (costoField && prod.costo > 0 && rolActual === 'dueno') {
                         insertData[costoField] = prod.costo;
@@ -4198,19 +4474,42 @@ ipcMain.on('guardar-datos-empresa', async (event, data) => {
         // "Datos de la Empresa" y la de "Ticket/Comprobante" pueden guardar por separado sin
         // pisarse entre ellas.
         const camposPermitidos = ['nombre', 'razon_social', 'ruc', 'direccion', 'telefono',
-                                  'logo_url', 'ticket_mensaje', 'ticket_extra', 'ticket_opciones', 'tema'];
+                                  'logo_url', 'ticket_mensaje', 'ticket_extra', 'ticket_opciones', 'tema',
+                                  'inventario_por_tienda'];
         const datosActualizar = {};
         camposPermitidos.forEach(k => { if (data[k] !== undefined) datosActualizar[k] = data[k]; });
         if (Object.keys(datosActualizar).length === 0) throw new Error('No hay datos para guardar');
 
-        const { error } = await supabase
+        let { error } = await supabase
             .from('empresas')
             .update(datosActualizar)
             .eq('id', empresaActual);
 
-        if (error) throw error;
+        if (error && /inventario_por_tienda/i.test(error.message || '')) {
+            const intentoInv = datosActualizar.inventario_por_tienda;
+            delete datosActualizar.inventario_por_tienda;
+            if (Object.keys(datosActualizar).length > 0) {
+                ({ error } = await supabase.from('empresas').update(datosActualizar).eq('id', empresaActual));
+            } else {
+                error = null;
+            }
+            if (!error && intentoInv !== undefined) {
+                return event.reply('resultado-datos-empresa', {
+                    success: false,
+                    msg: 'Falta ejecutar la migración SQL 038 (inventario_por_tienda) en Supabase.'
+                });
+            }
+        }
 
-        event.reply('resultado-datos-empresa', { success: true });
+        if (error) throw error;
+        if (data.inventario_por_tienda !== undefined) {
+            inventarioPorTiendaActual = !!data.inventario_por_tienda;
+        }
+
+        event.reply('resultado-datos-empresa', {
+            success: true,
+            inventario_por_tienda: inventarioPorTiendaActual
+        });
     } catch (error) {
         event.reply('resultado-datos-empresa', { success: false, msg: error.message });
     }
@@ -4228,6 +4527,9 @@ ipcMain.on('pedir-datos-empresa', async (event, data) => {
         if (error) throw error;
 
         if (empresaData) {
+            if (empresaData.inventario_por_tienda !== undefined) {
+                inventarioPorTiendaActual = !!empresaData.inventario_por_tienda;
+            }
             event.reply('datos-empresa-respuesta', empresaData);
         }
     } catch (error) {
@@ -5685,6 +5987,10 @@ ipcMain.on('eliminar-reseller-admin', async (event, id) => {
 
 
 // === CIERRE ===
+app.on('before-quit', () => {
+    liberarSesionPcActual();
+});
+
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
 });

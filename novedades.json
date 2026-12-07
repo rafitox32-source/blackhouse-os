@@ -1,0 +1,31 @@
+[
+  {
+    "version": "2.56.2",
+    "fecha": "2026-12-07",
+    "titulo": "Control de PC, Novedades y Almacén por Local",
+    "cambios": [
+      "Control de seguridad: máximo 1 PC activa en simultáneo por usuario y hasta 2 cambios de PC.",
+      "Ventana de Novedades y Actualizaciones visible directamente en la pantalla de inicio de sesión.",
+      "Inventario separado por local/tienda configurable desde Ajustes → Datos de la Empresa."
+    ]
+  },
+  {
+    "version": "2.56.1",
+    "fecha": "2026-11-26",
+    "titulo": "Catálogo, Stock y Monitor de Jornada",
+    "cambios": [
+      "Nuevo modal para agregar modelos de celular directamente en Recepción y Catálogo.",
+      "Corrección en el ajuste manual de stock para reflejar cambios al instante sin falsos errores.",
+      "Monitor de Jornada para el dueño y análisis con IA en la Caja de Errores."
+    ]
+  },
+  {
+    "version": "2.56.0",
+    "fecha": "2026-11-25",
+    "titulo": "Recuperación y Cambio de Contraseña",
+    "cambios": [
+      "Recuperación de contraseña por correo electrónico integrada dentro de la aplicación.",
+      "Opción para cambiar contraseña desde el menú de usuario y registro de correo al crear usuarios."
+    ]
+  }
+]

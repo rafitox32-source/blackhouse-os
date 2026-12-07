@@ -16,996 +16,1024 @@ y lee solo ese rango del archivo real con Read (offset/limit).
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
 | 24 | comentario | Holograma 3D del Laboratorio: three.js incluido localmente (assets/vendor/three) para que funcione sin internet |
-| 2189 | comentario | Interruptor del ayudante animado (siempre visible para cualquiera) |
-| 2201 | comentario | BARRA SUPERIOR (Corregida con todos sus cierres) |
-| 2446 | comentario | HOLOGRAMA 3D: Diagnóstico visual del equipo |
-| 2463 | comentario | Estadísticas comunitarias: qué se marcó dañado más seguido en este modelo |
-| 2468 | comentario | Piezas de ESTA sesión: se van agregando a medida que fotografías/grabas cada una |
-| 2590 | comentario | ---------- EQUIPO ---------- |
-| 2613 | comentario | ---------- FASE 1: PERIFÉRICOS ---------- |
-| 2649 | comentario | ---------- FASE 2: CONSUMO (lógica que antes vivía en su propio modal) ---------- |
-| 2676 | comentario | ---------- FASE 2: RUTA DE ENCENDIDO (los 4 pasos de siempre) ---------- |
-| 2686 | comentario | Pasos |
-| 2734 | comentario | Resumen de la ruta |
-| 2741 | comentario | ---------- INFORME ---------- |
-| 2765 | comentario | Modal: VUELTA 360° de una pieza (Opción A del holograma) |
-| 2775 | comentario | Instrucciones paso a paso (plegadas por defecto) |
-| 2804 | comentario | Visor / previsualización |
-| 2835 | comentario | Modal: Fotografiar pieza para el Holograma 3D |
-| 2854 | comentario | Modo guiado: la app va pidiendo cara por cara con instrucciones |
-| 2866 | comentario | Modo manual (guiado desactivado): elegir cara suelta |
-| 2936 | comentario | Modal: Historial privado de este modelo en TU taller |
-| 2948 | comentario | Modal: Buscar piezas en modelos similares (referencia visual) |
-| 2968 | comentario | Modal: Abrir un modelo ya guardado en la librería (sin necesitar una orden) |
-| 2981 | comentario | Modal: Comparar Antes / Después de una pieza |
-| 3001 | comentario | ============ VENTA RÁPIDA (POS de escritorio, para todos los roles) ============ |
-| 3042 | comentario | Modal: producto libre (venta sin stock) |
-| 3122 | comentario | La mano de obra ya no se escribe: sale de restarle el repuesto al total. |
-| 3257 | comentario | Stats Row |
-| 3287 | comentario | Search |
-| 3298 | comentario | Table |
-| 3323 | comentario | Las tarjetas se poblarán dinámicamente |
-| 3369 | comentario | Pestañas de Navegación de Inventario |
-| 3441 | comentario | ================= NUEVO BLOQUE ================= |
-| 3448 | comentario | ================================================= |
-| 3454 | comentario | Sugerencias de Accesorios |
-| 3474 | comentario | Sugerencias de Repuestos |
-| 3494 | comentario | Sugerencias de Micas |
-| 3512 | comentario | Selector de Modelo para Pantallas y Micas |
-| 3789 | comentario | NUEVA SECCIÓN: MI PERFIL |
-| 3794 | comentario | FOTO DE PERFIL |
-| 3816 | comentario | DATOS |
-| 3935 | comentario | ============ APARIENCIA / TEMA ============ |
-| 3944 | comentario | ORIGINAL |
-| 3958 | comentario | NEGRO |
-| 3972 | comentario | BLANCO |
-| 3986 | comentario | DOHA-CELL (marca) |
-| 4000 | comentario | PREMIUM |
-| 4021 | comentario | ============ TICKET / COMPROBANTE (personalización de impresión) ============ |
-| 4030 | comentario | Formulario |
-| 4085 | comentario | Vista previa en vivo (80mm) |
-| 4161 | comentario | NUEVA SECCIÓN: DISTRIBUIDORES |
-| 4180 | comentario | Se poblará dinámicamente |
-| 4186 | comentario | PANEL DE LICENCIAS (solo casa matriz) |
-| 4233 | comentario | COLA DE REVISIÓN DEL CATÁLOGO COMPARTIDO DE MODELOS |
-| 4283 | comentario | Quick Stats |
-| 4316 | comentario | Calendar Grid |
-| 4348 | comentario | Modal Nuevo Evento (Si no existe) |
-| 4414 | comentario | Monitor de Actividad + Caja de Errores: solo casa matriz (empresa 1), ve TODOS los talleres |
-| 4493 | comentario | Vacío = alta nueva; con id = se está corrigiendo la ficha de ese cliente. |
-| 4543 | comentario | Modal Nuevo Proveedor |
-| 4586 | comentario | Modal Nuevo / Editar Reseller |
-| 4643 | comentario | Modal Selector de Modelos Premium |
-| 4653 | comentario | De dónde salen los modelos: el almacén propio o el catálogo mundial |
-| 4676 | comentario | Grid de marcas comunes |
-| 4678 | comentario | Se poblará dinámicamente con JS |
-| 4687 | comentario | Listado de modelos |
-| 4690 | comentario | Se poblará dinámicamente con JS |
-| 4701 | comentario | Modal Crear/Editar Grupo de Compatibilidad |
-| 4749 | comentario | Modal Importar Grupos de Compatibilidad desde archivo (Fase 5) |
-| 4808 | comentario | Modal Escáner de IMEI/código de barras por cámara web (Recepción) |
-| 4857 | comentario | Modal Registrar Devolución |
-| 4963 | comentario | Modal de Selección de Categoría para Excel |
-| 4995 | comentario | Modal de Importación Excel |
-| 5056 | comentario | MODAL VISTA TIENDA DEL PRODUCTO |
-| 5090 | comentario | MODAL IMPRIMIR ETIQUETA |
-| 5114 | comentario | CONTENEDOR PARA IMPRESIÓN (OCULTO EN PANTALLA, VISIBLE EN IMPRESIÓN) |
-| 5117 | comentario | MODAL DETALLE DE PRODUCTO (SÓLO LECTURA Y EDICIÓN PARCIAL) |
-| 5128 | comentario | Bloque 1: Datos Generales |
-| 5191 | comentario | Bloque 2: Costos por proveedor (Condicional) |
-| 5214 | comentario | Bloque 3: Precios de venta |
-| 5229 | comentario | Bloque 4: Historial de Ingresos |
-| 5316 | comentario | Modal: elegir formato del comprobante ya emitido (PDF o Ticket) |
-| 5340 | comentario | ===== ESTUDIO DE GRABACIÓN DE REPARACIONES ===== |
-| 5357 | comentario | Vista previa: lo que se ve aquí es exactamente lo que se graba |
-| 5366 | comentario | Escenas |
-| 5378 | comentario | Configuración de fuentes y vinculación |
-| 5444 | comentario | Controles |
-| 5462 | comentario | Modal: Vincular la cámara del celular por WiFi al Estudio de Grabación |
-| 5507 | comentario | Modal: Cobro adicional (otra falla / trabajo extra encontrado en la reparación) |
-| 5545 | comentario | Modal: Bloqueo del equipo (Patrón / Clave / Contraseña) |
-| 5556 | comentario | PATRÓN: 9 puntos para dibujar |
-| 5565 | comentario | CLAVE: teclado numérico |
-| 5584 | comentario | CONTRASEÑA: escribir |
-| 5599 | comentario | Modal: Repuesto externo (traído de otro proveedor) |
-| 5637 | comentario | Modal: Reponer stock (agotados y por agotarse, agrupados por categoría) |
-| 5652 | comentario | Modal: Más vendidos por categoría (según el período elegido en Métricas) |
-| 5670 | comentario | Modal: Detalle de orden (datos de Recepción: foto de evidencia y firma del cliente) |
-| 5707 | comentario | Modal: Selector de tema (visible para TODOS los roles desde el botón del sidebar) |
-| 5730 | comentario | Modal: Cierre del Día unificado (taller + POS − gastos − compras − devoluciones) |
-| 5754 | comentario | Modal: Registrar gasto operativo |
-| 5792 | comentario | Modal: Compras externas del día (cierre por proveedor) |
-| 5806 | comentario | Modal: Cambiar Contraseña dentro de la app |
-| 5837 | comentario | Cabecera con info del canal activo |
-| 5856 | comentario | Pestañas de canales temáticos |
-| 5877 | comentario | Área de mensajes |
-| 5880 | comentario | Indicador de escritura |
-| 5886 | comentario | Input de mensaje |
-| 5900 | comentario | MARCA DE AGUA (Solo para Notas de Venta) |
-| 5906 | comentario | ENCABEZADO |
-| 5939 | comentario | DATOS DEL CLIENTE |
-| 5965 | comentario | TABLA DE DETALLES |
-| 5995 | comentario | TOTALES Y PIE DE PÁGINA |
-| 8286 | comentario | TARJETAS PRINCIPALES DE LIQUIDACIÓN |
-| 8288 | comentario | Efectivo en caja física |
-| 8298 | comentario | Dinero Digital / Bancos |
-| 8308 | comentario | Neto General del Día |
-| 8319 | comentario | CHIPS DE DESGLOSE POR MÉTODO DE PAGO |
-| 17379 | comentario | TICKET DE ORDEN (oculto, solo para html2canvas) |
-| 17422 | comentario | QR de rastreo individual por orden |
-| 17653 | comentario | ================= AYUDANTE ANIMADO (robot con puerta) ================= |
-| 17677 | comentario | Marco y hueco de la puerta |
-| 17679 | comentario | El robot sube desde dentro del hueco |
-| 17681 | comentario | antena |
-| 17684 | comentario | cabeza |
-| 17687 | comentario | visor |
-| 17691 | comentario | boca: recta normal, sonrisa y tristeza (se alternan según la emoción) |
-| 17699 | comentario | orejas |
-| 17702 | comentario | cuerpo |
-| 17706 | comentario | brazo que saluda |
-| 17710 | comentario | Hojas de la puerta |
+| 2237 | comentario | Interruptor del ayudante animado (siempre visible para cualquiera) |
+| 2249 | comentario | BARRA SUPERIOR (Corregida con todos sus cierres) |
+| 2494 | comentario | HOLOGRAMA 3D: Diagnóstico visual del equipo |
+| 2511 | comentario | Estadísticas comunitarias: qué se marcó dañado más seguido en este modelo |
+| 2516 | comentario | Piezas de ESTA sesión: se van agregando a medida que fotografías/grabas cada una |
+| 2638 | comentario | ---------- EQUIPO ---------- |
+| 2661 | comentario | ---------- FASE 1: PERIFÉRICOS ---------- |
+| 2697 | comentario | ---------- FASE 2: CONSUMO (lógica que antes vivía en su propio modal) ---------- |
+| 2724 | comentario | ---------- FASE 2: RUTA DE ENCENDIDO (los 4 pasos de siempre) ---------- |
+| 2734 | comentario | Pasos |
+| 2782 | comentario | Resumen de la ruta |
+| 2789 | comentario | ---------- INFORME ---------- |
+| 2813 | comentario | Modal: VUELTA 360° de una pieza (Opción A del holograma) |
+| 2823 | comentario | Instrucciones paso a paso (plegadas por defecto) |
+| 2852 | comentario | Visor / previsualización |
+| 2883 | comentario | Modal: Fotografiar pieza para el Holograma 3D |
+| 2902 | comentario | Modo guiado: la app va pidiendo cara por cara con instrucciones |
+| 2914 | comentario | Modo manual (guiado desactivado): elegir cara suelta |
+| 2984 | comentario | Modal: Historial privado de este modelo en TU taller |
+| 2996 | comentario | Modal: Buscar piezas en modelos similares (referencia visual) |
+| 3016 | comentario | Modal: Abrir un modelo ya guardado en la librería (sin necesitar una orden) |
+| 3029 | comentario | Modal: Comparar Antes / Después de una pieza |
+| 3049 | comentario | ============ VENTA RÁPIDA (POS de escritorio, para todos los roles) ============ |
+| 3090 | comentario | Modal: producto libre (venta sin stock) |
+| 3170 | comentario | La mano de obra ya no se escribe: sale de restarle el repuesto al total. |
+| 3305 | comentario | Stats Row |
+| 3335 | comentario | Search |
+| 3346 | comentario | Table |
+| 3371 | comentario | Las tarjetas se poblarán dinámicamente |
+| 3417 | comentario | Pestañas de Navegación de Inventario |
+| 3492 | comentario | ================= NUEVO BLOQUE ================= |
+| 3499 | comentario | ================================================= |
+| 3509 | comentario | Sugerencias de Accesorios |
+| 3529 | comentario | Sugerencias de Repuestos |
+| 3549 | comentario | Sugerencias de Micas |
+| 3567 | comentario | Selector de Modelo para Pantallas y Micas |
+| 3844 | comentario | NUEVA SECCIÓN: MI PERFIL |
+| 3849 | comentario | FOTO DE PERFIL |
+| 3871 | comentario | DATOS |
+| 4009 | comentario | ============ APARIENCIA / TEMA ============ |
+| 4018 | comentario | ORIGINAL |
+| 4032 | comentario | NEGRO |
+| 4046 | comentario | BLANCO |
+| 4060 | comentario | DOHA-CELL (marca) |
+| 4074 | comentario | PREMIUM |
+| 4095 | comentario | ============ TICKET / COMPROBANTE (personalización de impresión) ============ |
+| 4104 | comentario | Formulario |
+| 4159 | comentario | Vista previa en vivo (80mm) |
+| 4235 | comentario | NUEVA SECCIÓN: DISTRIBUIDORES |
+| 4254 | comentario | Se poblará dinámicamente |
+| 4260 | comentario | PANEL DE LICENCIAS (solo casa matriz) |
+| 4307 | comentario | COLA DE REVISIÓN DEL CATÁLOGO COMPARTIDO DE MODELOS |
+| 4357 | comentario | Quick Stats |
+| 4390 | comentario | Calendar Grid |
+| 4422 | comentario | Modal Nuevo Evento (Si no existe) |
+| 4488 | comentario | Monitor de Actividad + Caja de Errores: solo casa matriz (empresa 1), ve TODOS los talleres |
+| 4567 | comentario | Vacío = alta nueva; con id = se está corrigiendo la ficha de ese cliente. |
+| 4593 | comentario | Modal Cambio de PC (control de 1 PC simultánea / máx 2 cambios) |
+| 4615 | comentario | Modal Agregar Modelo Nuevo |
+| 4665 | comentario | Modal Nuevo Proveedor |
+| 4708 | comentario | Modal Nuevo / Editar Reseller |
+| 4765 | comentario | Modal Selector de Modelos Premium |
+| 4775 | comentario | De dónde salen los modelos: el almacén propio o el catálogo mundial |
+| 4798 | comentario | Grid de marcas comunes |
+| 4800 | comentario | Se poblará dinámicamente con JS |
+| 4809 | comentario | Listado de modelos |
+| 4812 | comentario | Se poblará dinámicamente con JS |
+| 4823 | comentario | Modal Crear/Editar Grupo de Compatibilidad |
+| 4871 | comentario | Modal Importar Grupos de Compatibilidad desde archivo (Fase 5) |
+| 4930 | comentario | Modal Escáner de IMEI/código de barras por cámara web (Recepción) |
+| 4979 | comentario | Modal Registrar Devolución |
+| 5085 | comentario | Modal de Selección de Categoría para Excel |
+| 5117 | comentario | Modal de Importación Excel |
+| 5178 | comentario | MODAL VISTA TIENDA DEL PRODUCTO |
+| 5212 | comentario | MODAL IMPRIMIR ETIQUETA |
+| 5236 | comentario | CONTENEDOR PARA IMPRESIÓN (OCULTO EN PANTALLA, VISIBLE EN IMPRESIÓN) |
+| 5239 | comentario | MODAL DETALLE DE PRODUCTO (SÓLO LECTURA Y EDICIÓN PARCIAL) |
+| 5250 | comentario | Bloque 1: Datos Generales |
+| 5313 | comentario | Bloque 2: Costos por proveedor (Condicional) |
+| 5336 | comentario | Bloque 3: Precios de venta |
+| 5351 | comentario | Bloque 4: Historial de Ingresos |
+| 5438 | comentario | Modal: elegir formato del comprobante ya emitido (PDF o Ticket) |
+| 5462 | comentario | ===== ESTUDIO DE GRABACIÓN DE REPARACIONES ===== |
+| 5479 | comentario | Vista previa: lo que se ve aquí es exactamente lo que se graba |
+| 5488 | comentario | Escenas |
+| 5500 | comentario | Configuración de fuentes y vinculación |
+| 5566 | comentario | Controles |
+| 5584 | comentario | Modal: Vincular la cámara del celular por WiFi al Estudio de Grabación |
+| 5629 | comentario | Modal: Cobro adicional (otra falla / trabajo extra encontrado en la reparación) |
+| 5667 | comentario | Modal: Bloqueo del equipo (Patrón / Clave / Contraseña) |
+| 5678 | comentario | PATRÓN: 9 puntos para dibujar |
+| 5687 | comentario | CLAVE: teclado numérico |
+| 5706 | comentario | CONTRASEÑA: escribir |
+| 5721 | comentario | Modal: Repuesto externo (traído de otro proveedor) |
+| 5759 | comentario | Modal: Reponer stock (agotados y por agotarse, agrupados por categoría) |
+| 5774 | comentario | Modal: Más vendidos por categoría (según el período elegido en Métricas) |
+| 5792 | comentario | Modal: Detalle de orden (datos de Recepción: foto de evidencia y firma del cliente) |
+| 5829 | comentario | Modal: Selector de tema (visible para TODOS los roles desde el botón del sidebar) |
+| 5852 | comentario | Modal: Cierre del Día unificado (taller + POS − gastos − compras − devoluciones) |
+| 5876 | comentario | Modal: Registrar gasto operativo |
+| 5914 | comentario | Modal: Compras externas del día (cierre por proveedor) |
+| 5928 | comentario | Modal: Cambiar Contraseña dentro de la app |
+| 5959 | comentario | Cabecera con info del canal activo |
+| 5978 | comentario | Pestañas de canales temáticos |
+| 5999 | comentario | Área de mensajes |
+| 6002 | comentario | Indicador de escritura |
+| 6008 | comentario | Input de mensaje |
+| 6022 | comentario | MARCA DE AGUA (Solo para Notas de Venta) |
+| 6028 | comentario | ENCABEZADO |
+| 6061 | comentario | DATOS DEL CLIENTE |
+| 6087 | comentario | TABLA DE DETALLES |
+| 6117 | comentario | TOTALES Y PIE DE PÁGINA |
+| 8576 | comentario | TARJETAS PRINCIPALES DE LIQUIDACIÓN |
+| 8578 | comentario | Efectivo en caja física |
+| 8588 | comentario | Dinero Digital / Bancos |
+| 8598 | comentario | Neto General del Día |
+| 8609 | comentario | CHIPS DE DESGLOSE POR MÉTODO DE PAGO |
+| 17777 | comentario | TICKET DE ORDEN (oculto, solo para html2canvas) |
+| 17820 | comentario | QR de rastreo individual por orden |
+| 18051 | comentario | ================= AYUDANTE ANIMADO (robot con puerta) ================= |
+| 18075 | comentario | Marco y hueco de la puerta |
+| 18077 | comentario | El robot sube desde dentro del hueco |
+| 18079 | comentario | antena |
+| 18082 | comentario | cabeza |
+| 18085 | comentario | visor |
+| 18089 | comentario | boca: recta normal, sonrisa y tristeza (se alternan según la emoción) |
+| 18097 | comentario | orejas |
+| 18100 | comentario | cuerpo |
+| 18104 | comentario | brazo que saluda |
+| 18108 | comentario | Hojas de la puerta |
 
 
 ## index.html — modal
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 2576 | modal | diagnostico-placa |
-| 2766 | modal | holo-giro |
-| 2836 | modal | holo-foto |
-| 2937 | modal | holo-historial |
-| 2949 | modal | holo-similares |
-| 2969 | modal | holo-modelos |
-| 2982 | modal | holo-comparar |
-| 3043 | modal | venta-libre |
-| 4349 | modal | evento |
-| 4490 | modal | cliente |
-| 4495 | modal | cliente-aviso |
-| 4519 | modal | usuario |
-| 4544 | modal | proveedor |
-| 4587 | modal | reseller |
-| 4644 | modal | selector-modelos |
-| 4702 | modal | grupo-compat |
-| 4750 | modal | importar-compat |
-| 4809 | modal | scanner-imei |
-| 4858 | modal | registrar-devolucion |
-| 4936 | modal | confirm-custom |
-| 4950 | modal | confirm-ai |
-| 4964 | modal | categoria-excel |
-| 4996 | modal | excel-import |
-| 5057 | modal | ver-tienda-producto |
-| 5091 | modal | imprimir-etiqueta |
-| 5118 | modal | detalle-producto |
-| 5257 | modal | facturacion |
-| 5317 | modal | comprobante-listo |
-| 5343 | modal | grabacion |
-| 5463 | modal | camara-celular |
-| 5478 | modal | ohm |
-| 5508 | modal | cobro-adicional |
-| 5546 | modal | bloqueo-equipo |
-| 5600 | modal | repuesto-externo |
-| 5638 | modal | reponer-stock |
-| 5653 | modal | top-ventas |
-| 5671 | modal | detalle-orden |
-| 5708 | modal | tema |
-| 5731 | modal | cierre-dia |
-| 5755 | modal | gasto |
-| 5793 | modal | compras-dia |
-| 5807 | modal | cambiar-password |
-| 17564 | modal | super-admin |
+| 2624 | modal | diagnostico-placa |
+| 2814 | modal | holo-giro |
+| 2884 | modal | holo-foto |
+| 2985 | modal | holo-historial |
+| 2997 | modal | holo-similares |
+| 3017 | modal | holo-modelos |
+| 3030 | modal | holo-comparar |
+| 3091 | modal | venta-libre |
+| 4423 | modal | evento |
+| 4564 | modal | cliente |
+| 4569 | modal | cliente-aviso |
+| 4594 | modal | cambio-pc |
+| 4616 | modal | agregar-modelo |
+| 4639 | modal | usuario |
+| 4666 | modal | proveedor |
+| 4709 | modal | reseller |
+| 4766 | modal | selector-modelos |
+| 4824 | modal | grupo-compat |
+| 4872 | modal | importar-compat |
+| 4931 | modal | scanner-imei |
+| 4980 | modal | registrar-devolucion |
+| 5058 | modal | confirm-custom |
+| 5072 | modal | confirm-ai |
+| 5086 | modal | categoria-excel |
+| 5118 | modal | excel-import |
+| 5179 | modal | ver-tienda-producto |
+| 5213 | modal | imprimir-etiqueta |
+| 5240 | modal | detalle-producto |
+| 5379 | modal | facturacion |
+| 5439 | modal | comprobante-listo |
+| 5465 | modal | grabacion |
+| 5585 | modal | camara-celular |
+| 5600 | modal | ohm |
+| 5630 | modal | cobro-adicional |
+| 5668 | modal | bloqueo-equipo |
+| 5722 | modal | repuesto-externo |
+| 5760 | modal | reponer-stock |
+| 5775 | modal | top-ventas |
+| 5793 | modal | detalle-orden |
+| 5830 | modal | tema |
+| 5853 | modal | cierre-dia |
+| 5877 | modal | gasto |
+| 5915 | modal | compras-dia |
+| 5929 | modal | cambiar-password |
+| 17962 | modal | super-admin |
 
 
 ## index.html — funcion
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 6120 | funcion | showToast |
-| 6143 | funcion | iniciarSesion |
-| 6313 | funcion | guardarPersonalizacion |
-| 6322 | funcion | aplicarPersonalizacion |
-| 6349 | funcion | _pintarTema |
-| 6360 | funcion | abrirSelectorTema |
-| 6364 | funcion | cerrarSelectorTema |
-| 6368 | funcion | aplicarTema |
-| 6378 | funcion | cargarTemaGuardado |
-| 6388 | funcion | aplicarPermisos |
-| 6466 | funcion | showView |
-| 6531 | funcion | cambiarTabMonitor |
-| 6545 | funcion | nombreLegibleCanal |
-| 6550 | funcion | cargarMonitorActividad |
-| 6580 | funcion | filtrarErrores |
-| 6589 | funcion | cargarCajaErrores |
-| 6636 | funcion | marcarErrorResuelto |
-| 6677 | funcion | buscarFacturasDevolucionDebounced |
-| 6708 | funcion | seleccionarFacturaDevolucion |
-| 6746 | funcion | cerrarFacturaSeleccionadaDevolucion |
-| 6753 | funcion | escaparHtmlDevol |
-| 6762 | funcion | intentarMatchProductoPorNombre |
-| 6768 | funcion | poblarSelectorProductoDevolucion |
-| 6789 | funcion | abrirFormularioDevolucionItem |
-| 6812 | funcion | abrirDevolucionSinFactura |
-| 6833 | funcion | cerrarModalDevolucion |
-| 6837 | funcion | actualizarAvisoCondicionDevolucion |
-| 6853 | funcion | toggleMontoDevolucion |
-| 6859 | funcion | guardarDevolucion |
-| 6920 | funcion | cargarDevoluciones |
-| 6935 | funcion | renderizarHistorialDevoluciones |
-| 7000 | funcion | showConfigSection |
-| 7009 | funcion | calcularTotal |
-| 7038 | funcion | buscarClienteRecepcion |
-| 7059 | funcion | sugerirStockModelo |
-| 7080 | funcion | pintarRepuestosSugeridos |
-| 7100 | funcion | elegirRepuestoSugerido |
-| 7114 | funcion | costoRepuestoEditado |
-| 7126 | funcion | guardarOrden |
-| 7155 | funcion | procesarDecision |
-| 7176 | funcion | previsualizarFotoProducto |
-| 7191 | funcion | comprimirImagen |
-| 7229 | funcion | guardarProducto |
-| 7290 | funcion | crearUsuario |
-| 7300 | funcion | guardarCliente |
-| 7400 | funcion | eliminarProducto |
-| 7429 | funcion | renderOrdenesTaller |
-| 7523 | funcion | actualizarDashboardBento |
-| 7579 | funcion | tick |
-| 7601 | funcion | verDetalleOrden |
-| 7670 | funcion | asignarTecnicoOrden |
-| 7684 | funcion | _escV |
-| 7688 | funcion | _ventaSinControl |
-| 7690 | funcion | renderVentaProductos |
-| 7731 | funcion | agregarVentaProducto |
-| 7746 | funcion | abrirVentaLibre |
-| 7752 | funcion | agregarVentaLibre |
-| 7761 | funcion | cambiarCantidadVenta |
-| 7770 | funcion | totalVenta |
-| 7772 | funcion | renderVentaCarrito |
-| 7790 | funcion | vaciarVenta |
-| 7794 | funcion | cobrarVenta |
-| 7814 | funcion | _finVentaEnCurso |
-| 7820 | funcion | generarCotizacion |
-| 7894 | funcion | imprimirTicketVenta |
-| 7929 | funcion | toggleMenuAgregarInventario |
-| 7949 | funcion | cambiarPeriodoReporte |
-| 7959 | funcion | animarNumero |
-| 7962 | funcion | paso |
-| 7970 | funcion | pintarBadge |
-| 7982 | funcion | toggleDetalleIngresos |
-| 7986 | funcion | irAGastos |
-| 8040 | funcion | setTipoGrafica |
-| 8046 | funcion | renderChartReporte |
-| 8118 | funcion | abrirModalGasto |
-| 8126 | funcion | guardarGasto |
-| 8147 | funcion | eliminarGasto |
-| 8162 | funcion | exportarReporteExcel |
-| 8175 | funcion | exportarInventarioExcel |
-| 8204 | funcion | abrirCierreDia |
-| 8210 | funcion | confirmarCierreDia |
-| 8474 | funcion | copiarCierreDia |
-| 8567 | funcion | abrirReponerStock |
-| 8603 | funcion | copiarListaReposicion |
-| 8610 | funcion | abrirTopVentas |
-| 8621 | funcion | setTopVentasTab |
-| 8628 | funcion | renderTopVentas |
-| 8678 | funcion | simularIA |
-| 8705 | funcion | generarQR |
-| 8748 | funcion | abrirModalCliente |
-| 8762 | funcion | cerrarModalCliente |
-| 8789 | funcion | nombreTecnico |
-| 8808 | funcion | renderTiendasChips |
-| 8816 | funcion | crearTienda |
-| 8838 | funcion | asignarTiendaUsuario |
-| 8847 | funcion | renderTablaUsuarios |
-| 8881 | funcion | cambiarEstadoUsuario |
-| 8888 | funcion | cambiarEstadoOrden |
-| 8912 | funcion | toggleNotifPedidos |
-| 8924 | funcion | renderPedidosPendientes |
-| 8955 | funcion | resolverPedidoAccesorio |
-| 8980 | funcion | getPos |
-| 8991 | funcion | limpiarFirma |
-| 8995 | funcion | toggleCamara |
-| 9013 | funcion | usarCelularParaFoto |
-| 9029 | funcion | apagarCamara |
-| 9041 | funcion | tomarFoto |
-| 9050 | funcion | retomarFoto |
-| 9080 | funcion | entrarModoBeta |
-| 9130 | funcion | _poblarTallerDemo |
-| 9156 | funcion | _poblarClientesDemo |
-| 9176 | funcion | _poblarInventarioDemo |
-| 9191 | funcion | _poblarCRMDemo |
-| 9202 | funcion | _poblarGraficoDemo |
-| 9230 | funcion | guardarConfigWA |
-| 9237 | funcion | iniciarTutorial |
-| 9293 | funcion | cargarEstadoPlan |
-| 9310 | funcion | guardarDatosEmpresa |
-| 9343 | funcion | mostrarRegistro |
-| 9348 | funcion | ocultarRegistro |
-| 9353 | funcion | registrarNuevoNegocio |
-| 9382 | funcion | generarNuevaLicencia |
-| 9412 | funcion | copiarCodigoManual |
-| 9443 | funcion | numeroALetras |
-| 9458 | funcion | menorDeCien |
-| 9466 | funcion | menorDeMil |
-| 9476 | funcion | convertir |
-| 9501 | funcion | abrirModalFacturacion |
-| 9516 | funcion | emitirFactura |
-| 9547 | funcion | _finEmisionFactura |
-| 9589 | funcion | toggleChat |
-| 9595 | funcion | cambiarCanalChat |
-| 9610 | funcion | cargarHistorialChatCanal |
-| 9632 | funcion | iniciarChatEnVivo |
-| 9661 | funcion | recibirMensaje |
-| 9721 | funcion | enviarMensajeChat |
-| 9748 | funcion | notificarEscritura |
-| 9754 | funcion | mostrarEscribiendo |
-| 9768 | funcion | notificarChatOrden |
-| 9788 | funcion | renderComprobanteDoc |
-| 9934 | funcion | verFacturaHistorial |
-| 9960 | funcion | _escComp |
-| 9966 | funcion | _serializarInvoicePDF |
-| 9984 | funcion | descargarComprobantePDF |
-| 9998 | funcion | _ticketInner |
-| 10061 | funcion | generarGarantiaDesdeComprobante |
-| 10085 | funcion | _emitirGarantiaPDF |
-| 10146 | funcion | construirTicketHTML |
-| 10158 | funcion | _htmlTicket |
-| 10163 | funcion | cargarLogoTicket |
-| 10178 | funcion | quitarLogoTicket |
-| 10183 | funcion | sincronizarLogoDesdeUrl |
-| 10194 | funcion | _leerOpcionesTicket |
-| 10204 | funcion | renderTicketPreview |
-| 10234 | funcion | guardarTicket |
-| 10254 | funcion | imprimirComprobanteTicket |
-| 10280 | funcion | toggleTimer |
-| 10307 | funcion | filtrarStockTecnico |
-| 10357 | funcion | usarRepuestoLab |
-| 10393 | funcion | avisarMargenNegativo |
-| 10407 | funcion | centroPunto |
-| 10412 | funcion | construirPuntosPatron |
-| 10429 | funcion | tocarPunto |
-| 10438 | funcion | dibujarLineasPatron |
-| 10449 | funcion | borrarPatron |
-| 10456 | funcion | pinTecla |
-| 10460 | funcion | pinBorrar |
-| 10465 | funcion | cambiarTipoBloqueo |
-| 10476 | funcion | abrirBloqueoEquipo |
-| 10484 | funcion | guardarBloqueoEquipo |
-| 10489 | funcion | guardarBloqueoEquipoActual |
-| 10506 | funcion | abrirRepuestoExterno |
-| 10525 | funcion | registrarRepuestoExterno |
-| 10562 | funcion | abrirCobroAdicional |
-| 10572 | funcion | guardarCobroAdicional |
-| 10600 | funcion | abrirReporteComprasDia |
-| 10651 | funcion | buscarOrdenLab |
-| 10716 | funcion | holoRoundedRectShape |
-| 10731 | funcion | holoSlabGeometry |
-| 10737 | funcion | initHologramaLab |
-| 10822 | funcion | holoCrearCajaFoto |
-| 10861 | funcion | holoConstruirCelular |
-| 10989 | funcion | holoSlotAutomatico |
-| 10995 | funcion | holoCrearEtiqueta |
-| 11019 | funcion | holoCrearPiezaDinamica |
-| 11055 | funcion | holoEliminarPiezaDeEscena |
-| 11070 | funcion | holoLimpiarTodasLasPiezas |
-| 11085 | funcion | holoEliminarPieza |
-| 11108 | funcion | holoDeshacerBorrado |
-| 11121 | funcion | holoRenombrarPieza |
-| 11152 | funcion | holoRenderListaPiezas |
-| 11181 | funcion | holoBuscarPieza |
-| 11194 | funcion | holoOrdenarAutomatico |
-| 11205 | funcion | holoResize |
-| 11215 | funcion | holoToggleFullscreen |
-| 11232 | funcion | holoAnimar |
-| 11244 | funcion | holoAplicarFactor |
-| 11250 | funcion | holoSetExplode |
-| 11271 | funcion | holoRegistrarPickTargets |
-| 11281 | funcion | holoActualizarMouseNDC |
-| 11287 | funcion | holoConfigurarDragPiezas |
-| 11350 | funcion | holoAplicarColor |
-| 11372 | funcion | holoTogglePieza |
-| 11377 | funcion | holoReset |
-| 11418 | funcion | holoGiroExtraerCuadros |
-| 11454 | funcion | holoGiroMostrar |
-| 11474 | funcion | holoGiroConectarArrastre |
-| 11499 | funcion | holoAbrirGiro |
-| 11512 | funcion | holoCerrarGiro |
-| 11519 | funcion | holoAbrirGiroDePieza |
-| 11534 | funcion | holoGiroToggleAyuda |
-| 11539 | funcion | holoGiroDesdeArchivo |
-| 11571 | funcion | _holoDataURLaBytes |
-| 11579 | funcion | holoGiroGuardar |
-| 11623 | funcion | holoGiroCargarGuardado |
-| 11639 | funcion | holoObtenerCaraFoto |
-| 11652 | funcion | holoNormalMapDesdeImagen |
-| 11689 | funcion | holoAplicarMediaDesdeURL |
-| 11734 | funcion | holoCargarFotosDelModelo |
-| 11787 | funcion | holoToggleModoGuiado |
-| 11796 | funcion | holoActualizarPanelGuiado |
-| 11807 | funcion | holoResetCapturaParcial |
-| 11822 | funcion | holoAvanzarGuiado |
-| 11834 | funcion | holoSaltarCaraGuiada |
-| 11838 | funcion | holoTerminarGuiado |
-| 11843 | funcion | holoAbrirModalFoto |
-| 11871 | funcion | holoCerrarModalFoto |
-| 11903 | funcion | holoToggleAnotacion |
-| 11916 | funcion | holoRedibujarAnotacion |
-| 11948 | funcion | holoCambiarModo |
-| 11960 | funcion | holoToggleCamara |
-| 11983 | funcion | holoUsarCelularParaFoto |
-| 11997 | funcion | holoApagarCamaraFoto |
-| 12010 | funcion | holoTomarFoto |
-| 12026 | funcion | holoIniciarGrabacion |
-| 12052 | funcion | holoDetenerGrabacion |
-| 12056 | funcion | holoRetomarFoto |
-| 12067 | funcion | holoGuardarFoto |
-| 12129 | funcion | holoAplicarEstadisticasComunidad |
-| 12145 | funcion | holoAbrirHistorialTaller |
-| 12168 | funcion | holoAbrirSelectorModelos |
-| 12179 | funcion | holoRenderListaModelos |
-| 12196 | funcion | holoFiltrarListaModelos |
-| 12201 | funcion | holoSeleccionarModeloGuardado |
-| 12208 | funcion | holoAbrirModelosSimilares |
-| 12214 | funcion | holoBuscarModelosSimilares |
-| 12240 | funcion | holoReportarPieza |
-| 12252 | funcion | holoCompararPieza |
-| 12273 | funcion | holoGenerarReporte |
-| 12314 | funcion | holoCapturarPantalla |
-| 12336 | funcion | holoSugerirNombrePieza |
-| 12348 | funcion | holoGrabarNotaVoz |
-| 12410 | funcion | guardarReparacionLab |
-| 12441 | funcion | abrirSoftwareAmbicion |
-| 12491 | funcion | generarCodigoSalaCamara |
-| 12497 | funcion | emparejarCelular |
-| 12650 | funcion | alternarCamaraCelular |
-| 12659 | funcion | cerrarModalCamaraCelular |
-| 12670 | funcion | desconectarCamaraCelular |
-| 12696 | funcion | abrirEstudioGrabacion |
-| 12716 | funcion | cerrarEstudioGrabacion |
-| 12732 | funcion | listarDispositivosGrabacion |
-| 12762 | funcion | guardarConfigGrabacion |
-| 12776 | funcion | cargarConfigGrabacion |
-| 12778 | funcion | aplicarConfigGuardada |
-| 12793 | funcion | videoDeStream |
-| 12802 | funcion | videoDeArchivo |
-| 12812 | funcion | encenderEstudio |
-| 12871 | funcion | mostrarEstadoTransmision |
-| 12884 | funcion | apagarEstudio |
-| 12908 | funcion | cambiarEscena |
-| 12922 | funcion | marcarEscenaActiva |
-| 12931 | funcion | dibujarCover |
-| 12939 | funcion | dibujarContain |
-| 12947 | funcion | dibujarCamaraConMarco |
-| 12955 | funcion | dibujarBucle |
-| 13004 | funcion | alternarGrabacion |
-| 13070 | funcion | alternarTransmision |
-| 13166 | funcion | iniciarConexionWebRTC |
-| 13250 | funcion | dpNum |
-| 13259 | funcion | dpArquitecturaDeModelo |
-| 13269 | funcion | dpReglasDeterministas |
-| 13346 | funcion | dpEvaluarConsumo |
-| 13371 | funcion | dpLeerMediciones |
-| 13392 | funcion | dpDetectarArquitectura |
-| 13399 | funcion | dpEvaluar |
-| 13429 | funcion | abrirDiagnosticoPlaca |
-| 13449 | funcion | cerrarDiagnosticoPlaca |
-| 13453 | funcion | dpReiniciarTodo |
-| 13466 | funcion | dpConfigurarInputDecimal |
-| 13490 | funcion | avanzarRuta |
-| 13522 | funcion | finalizarRuta |
-| 13546 | funcion | reiniciarRuta |
-| 13576 | funcion | dpGenerarInforme |
-| 13638 | funcion | dpPintarInforme |
-| 13660 | funcion | dpEscapar |
-| 13666 | funcion | dpInsertarBitacora |
-| 13686 | funcion | calcularOhm |
-| 13712 | funcion | limpiarOhm |
-| 13721 | funcion | cargarPreviewAvatar |
-| 13739 | funcion | guardarMiPerfil |
-| 13772 | funcion | procesarImagenInventario |
-| 13782 | funcion | convertirABase64 |
-| 13807 | funcion | diagImei |
-| 13814 | funcion | pintarDiagImei |
-| 13819 | funcion | toggleDiagImei |
-| 13831 | funcion | obtenerLectorImei |
-| 13844 | funcion | obtenerLectorFotoImei |
-| 13857 | funcion | procesarFotoImeiRecibida |
-| 13865 | funcion | probarFotoImeiDesdeArchivo |
-| 13884 | funcion | analizarImagenImei |
-| 13930 | funcion | normalizarImei |
-| 13938 | funcion | luhnImeiValido |
-| 13949 | funcion | pareceImei |
-| 13961 | funcion | extraerCandidatosImei |
-| 14006 | funcion | actualizarEstadoScannerImei |
-| 14013 | funcion | limpiarCandidatoOcrImei |
-| 14027 | funcion | procesarCodigoDetectadoImei |
-| 14064 | funcion | cargarTesseractScript |
-| 14077 | funcion | obtenerWorkerOcrImei |
-| 14101 | funcion | prepararImagenOcrImei |
-| 14140 | funcion | resolverTextoOcrImei |
-| 14166 | funcion | mostrarSugerenciaOcrImei |
-| 14177 | funcion | confirmarOcrImei |
-| 14184 | funcion | descartarOcrImei |
-| 14196 | funcion | iniciarOcrFallbackImei |
-| 14221 | funcion | detenerOcrFallbackImei |
-| 14228 | funcion | poblarSelectorCamarasImei |
-| 14241 | funcion | cambiarCamaraLaptopImei |
-| 14254 | funcion | abrirScannerImei |
-| 14294 | funcion | usarCelularParaImei |
-| 14322 | funcion | cerrarScannerImei |
-| 14327 | funcion | detenerScannerImei |
-| 14369 | funcion | confirmarImportacionIA |
-| 14388 | funcion | abrirModalCategoriaExcel |
-| 14396 | funcion | cerrarModalCategoriaExcel |
-| 14404 | funcion | confirmarCategoriaExcel |
-| 14411 | funcion | procesarExcelInventario |
-| 14527 | funcion | detectarColumnas |
-| 14742 | funcion | confirmarImportacionExcel |
-| 14762 | funcion | consultarCopilotoLab |
-| 14882 | funcion | mostrarCargando |
-| 14901 | funcion | cerrarSesion |
-| 14924 | funcion | generarResumenIA |
-| 14950 | funcion | marcarAsistenciaManual |
-| 15022 | funcion | registrarFeed |
-| 15033 | funcion | reportarActividadImportante |
-| 15048 | funcion | enviarAlertaGerencial |
-| 15069 | funcion | incrementarBadgeChat |
-| 15080 | funcion | limpiarBadgeChat |
-| 15089 | funcion | mostrarPasoRecuperarCodigo |
-| 15107 | funcion | toggleRecuperarPassword |
-| 15127 | funcion | enviarCorreoRecuperacion |
-| 15169 | funcion | confirmarRecuperacionCorreo |
-| 15262 | funcion | abrirModalCambiarPassword |
-| 15272 | funcion | cerrarModalCambiarPassword |
-| 15276 | funcion | cambiarMiPassword |
-| 15318 | funcion | toggleMFAView |
-| 15337 | funcion | moverAlSiguiente |
-| 15353 | funcion | manejarRetroceso |
-| 15360 | funcion | cancelar2FA |
-| 15366 | funcion | verificarCodigo2FA |
-| 15460 | funcion | cambiarFuenteModelos |
-| 15504 | funcion | inicializarSelectorMarcas |
-| 15540 | funcion | abrirSelectorModelos |
-| 15599 | funcion | cerrarSelectorModelos |
-| 15603 | funcion | seleccionarMarca |
-| 15614 | funcion | filtrarYRenderizarModelos |
-| 15691 | funcion | agregarModeloNuevo |
-| 15717 | funcion | seleccionarModelo |
-| 15785 | funcion | combinarSubcategorias |
-| 15792 | funcion | poblarSelectSubcategoria |
-| 15800 | funcion | manejarSeleccionSubcategoria |
-| 15812 | funcion | cambiarRegCategoria |
-| 15865 | funcion | agregarSugerenciaNombre |
-| 15941 | funcion | renderizarGruposCompatibilidad |
-| 15991 | funcion | abrirModalNuevoGrupo |
-| 16005 | funcion | editarGrupoCompat |
-| 16022 | funcion | cerrarModalGrupoCompat |
-| 16028 | funcion | abrirSelectorModelosParaGrupo |
-| 16032 | funcion | agregarMiembroCompatBuilder |
-| 16051 | funcion | quitarMiembroCompatBuilder |
-| 16056 | funcion | renderChipsCompatBuilder |
-| 16071 | funcion | guardarGrupoCompat |
-| 16098 | funcion | abrirModalImportarCompat |
-| 16111 | funcion | cerrarModalImportarCompat |
-| 16117 | funcion | cambiarTabImportCompat |
-| 16129 | funcion | procesarArchivoExcelCompat |
-| 16189 | funcion | procesarArchivoIACompat |
-| 16224 | funcion | renderTablaImportCompat |
-| 16276 | funcion | abrirSelectorModelosParaFilaImport |
-| 16281 | funcion | agregarMiembroAFilaImport |
-| 16294 | funcion | quitarMiembroFilaImport |
-| 16300 | funcion | quitarFilaImport |
-| 16305 | funcion | confirmarImportacionCompat |
-| 16331 | funcion | eliminarGrupoCompat |
-| 16344 | funcion | revisarSugerenciaCompatibilidad |
-| 16381 | funcion | filtrarInventario |
-| 16393 | funcion | poblarFiltroSubcategoria |
-| 16407 | funcion | renderizarProductosFiltrados |
-| 16501 | funcion | abrirModalEtiqueta |
-| 16523 | funcion | imprimirEtiquetaFinal |
-| 16546 | funcion | previsualizarFotoDetalle |
-| 16564 | funcion | abrirVerTiendaProducto |
-| 16623 | funcion | cerrarVerTiendaProducto |
-| 16628 | funcion | irAEditarProductoDesdeTienda |
-| 16635 | funcion | agregarDesdeVerTienda |
-| 16641 | funcion | abrirDetalleProducto |
-| 16708 | funcion | cargarHistorialDetalle |
-| 16738 | funcion | cerrarDetalleProducto |
-| 16743 | funcion | toggleCostosPorCategoria |
-| 16756 | funcion | refrescarDetSubcategoria |
-| 16771 | funcion | verificarCambiosDetalle |
-| 16804 | funcion | guardarDetalleProducto |
-| 16870 | funcion | toggleAjusteStock |
-| 16881 | funcion | guardarAjusteStock |
-| 16931 | funcion | procesarFotoProveedor |
-| 16943 | funcion | cargarProveedores |
-| 16989 | funcion | renderizarProveedores |
-| 17023 | funcion | guardarProveedor |
-| 17064 | funcion | eliminarProveedor |
-| 17092 | funcion | cargarPanelLicencias |
-| 17160 | funcion | guardarLicencia |
-| 17169 | funcion | sumarDiasLicencia |
-| 17173 | funcion | borrarCodigoLicencia |
-| 17190 | funcion | cargarModelosPendientes |
-| 17239 | funcion | usarSugerenciaIA |
-| 17246 | funcion | resolverModelo |
-| 17267 | funcion | cargarResellersAdmin |
-| 17325 | funcion | abrirModalReseller |
-| 17335 | funcion | editarReseller |
-| 17345 | funcion | guardarResellerAdmin |
-| 17370 | funcion | eliminarReseller |
-| 17440 | funcion | aplicarFiltroTaller |
-| 17456 | funcion | limpiarFiltroTaller |
-| 17463 | funcion | filtrarTablaTaller |
-| 17464 | funcion | filtrarTallerPorEstado |
-| 17470 | funcion | actualizarKPIsTaller |
-| 17494 | funcion | filtrarTablaClientes |
-| 17506 | funcion | actualizarKPIClientes |
-| 17518 | funcion | abrirModalEvento |
-| 17522 | funcion | guardarEvento |
-| 17556 | funcion | navegarSemana |
-| 17596 | funcion | abrirGeneradorLicencia |
-| 17599 | funcion | cerrarGeneradorLicencia |
-| 17615 | funcion | irADescargarActualizacion |
-| 17625 | funcion | instalarActualizacionAhora |
-| 18585 | funcion | alternarAyudante |
-| 18600 | funcion | actualizarBotonAyudante |
-| 18609 | funcion | hablarAyudante |
-| 18641 | funcion | programarCierreAyudante |
-| 18647 | funcion | ocultarAyudante |
-| 18734 | funcion | coincideFrase |
-| 18980 | funcion | emocionJP |
-| 18991 | funcion | autodestruccionJP |
-| 19012 | funcion | responderComando |
-| 19041 | funcion | sorprendemeJP |
-| 19072 | funcion | revisarNegocio |
-| 19141 | funcion | vigilarNegocio |
-| 19168 | funcion | iniciarVigilancia |
-| 19188 | funcion | sinDatosJP |
-| 19197 | funcion | jpVentasDeHoy |
-| 19222 | funcion | jpMejorCliente |
-| 19247 | funcion | jpModelosMasReparados |
-| 19270 | funcion | jpComisionTecnico |
-| 19294 | funcion | jpPorCobrar |
-| 19318 | funcion | revisarOrdenEnCurso |
-| 19389 | funcion | programarRevisionOrden |
-| 19400 | funcion | cargarVozJP |
-| 19417 | funcion | textoParaVoz |
-| 19429 | funcion | hablarEnVozAlta |
-| 19443 | funcion | alternarVozJP |
-| 19459 | funcion | actualizarBotonVoz |
-| 19474 | funcion | posicionGuardadaJP |
-| 19486 | funcion | aplicarPosicionGuardadaJP |
-| 19498 | funcion | iniciarArrastreJP |
-| 19571 | funcion | celebrarOrdenGuardada |
-| 19606 | funcion | revisarHitosDelDia |
-| 19654 | funcion | jpDameAnimo |
-| 19698 | funcion | modoFiestaJP |
-| 19713 | funcion | lanzarConfeti |
-| 19731 | funcion | jpComoVoyHoy |
-| 19757 | funcion | jpAdivinaNumero |
-| 19768 | funcion | jpCaraOSello |
-| 19825 | funcion | iniciarTutorial |
-| 19837 | funcion | mostrarPasoTutorial |
-| 19866 | funcion | pasoTutorial |
-| 19875 | funcion | terminarTutorial |
-| 19890 | funcion | menuTutoriales |
-| 19902 | funcion | consejoHtml |
-| 19908 | funcion | normalizar |
-| 19914 | funcion | buscarTema |
-| 19945 | funcion | elementoObjetivo |
-| 19954 | funcion | resaltarElemento |
-| 19967 | funcion | quitarResaltado |
-| 19972 | funcion | posarEnElemento |
-| 20018 | funcion | volverASuCasa |
-| 20030 | funcion | explicarTema |
-| 20041 | funcion | explicarTemaPorId |
-| 20046 | funcion | preguntarAlAyudante |
-| 20074 | funcion | listaTemasHtml |
-| 20079 | funcion | mostrarIndiceAyudante |
-| 20087 | funcion | numDe |
-| 20095 | funcion | explicarMetricas |
+| 6242 | funcion | showToast |
+| 6266 | funcion | toggleNovedadesLogin |
+| 6304 | funcion | iniciarSesion |
+| 6421 | funcion | abrirModalCambioPc |
+| 6440 | funcion | cerrarModalCambioPc |
+| 6446 | funcion | confirmarCambioPcLogin |
+| 6537 | funcion | guardarPersonalizacion |
+| 6546 | funcion | aplicarPersonalizacion |
+| 6574 | funcion | _pintarTema |
+| 6585 | funcion | abrirSelectorTema |
+| 6589 | funcion | cerrarSelectorTema |
+| 6593 | funcion | aplicarTema |
+| 6603 | funcion | cargarTemaGuardado |
+| 6613 | funcion | aplicarPermisos |
+| 6691 | funcion | showView |
+| 6763 | funcion | cambiarTabMonitor |
+| 6777 | funcion | nombreLegibleCanal |
+| 6782 | funcion | cargarMonitorActividad |
+| 6812 | funcion | filtrarErrores |
+| 6821 | funcion | cargarCajaErrores |
+| 6874 | funcion | marcarErrorResuelto |
+| 6879 | funcion | analizarErrorIA |
+| 6948 | funcion | buscarFacturasDevolucionDebounced |
+| 6979 | funcion | seleccionarFacturaDevolucion |
+| 7017 | funcion | cerrarFacturaSeleccionadaDevolucion |
+| 7024 | funcion | escaparHtmlDevol |
+| 7033 | funcion | intentarMatchProductoPorNombre |
+| 7039 | funcion | poblarSelectorProductoDevolucion |
+| 7060 | funcion | abrirFormularioDevolucionItem |
+| 7083 | funcion | abrirDevolucionSinFactura |
+| 7104 | funcion | cerrarModalDevolucion |
+| 7108 | funcion | actualizarAvisoCondicionDevolucion |
+| 7124 | funcion | toggleMontoDevolucion |
+| 7130 | funcion | guardarDevolucion |
+| 7191 | funcion | cargarDevoluciones |
+| 7206 | funcion | renderizarHistorialDevoluciones |
+| 7275 | funcion | showConfigSection |
+| 7284 | funcion | calcularTotal |
+| 7313 | funcion | buscarClienteRecepcion |
+| 7334 | funcion | sugerirStockModelo |
+| 7355 | funcion | pintarRepuestosSugeridos |
+| 7375 | funcion | elegirRepuestoSugerido |
+| 7389 | funcion | costoRepuestoEditado |
+| 7401 | funcion | guardarOrden |
+| 7430 | funcion | procesarDecision |
+| 7451 | funcion | previsualizarFotoProducto |
+| 7466 | funcion | comprimirImagen |
+| 7504 | funcion | guardarProducto |
+| 7571 | funcion | crearUsuario |
+| 7583 | funcion | guardarCliente |
+| 7683 | funcion | eliminarProducto |
+| 7719 | funcion | renderOrdenesTaller |
+| 7813 | funcion | actualizarDashboardBento |
+| 7869 | funcion | tick |
+| 7891 | funcion | verDetalleOrden |
+| 7960 | funcion | asignarTecnicoOrden |
+| 7974 | funcion | _escV |
+| 7978 | funcion | _ventaSinControl |
+| 7980 | funcion | renderVentaProductos |
+| 8021 | funcion | agregarVentaProducto |
+| 8036 | funcion | abrirVentaLibre |
+| 8042 | funcion | agregarVentaLibre |
+| 8051 | funcion | cambiarCantidadVenta |
+| 8060 | funcion | totalVenta |
+| 8062 | funcion | renderVentaCarrito |
+| 8080 | funcion | vaciarVenta |
+| 8084 | funcion | cobrarVenta |
+| 8104 | funcion | _finVentaEnCurso |
+| 8110 | funcion | generarCotizacion |
+| 8184 | funcion | imprimirTicketVenta |
+| 8219 | funcion | toggleMenuAgregarInventario |
+| 8239 | funcion | cambiarPeriodoReporte |
+| 8249 | funcion | animarNumero |
+| 8252 | funcion | paso |
+| 8260 | funcion | pintarBadge |
+| 8272 | funcion | toggleDetalleIngresos |
+| 8276 | funcion | irAGastos |
+| 8330 | funcion | setTipoGrafica |
+| 8336 | funcion | renderChartReporte |
+| 8408 | funcion | abrirModalGasto |
+| 8416 | funcion | guardarGasto |
+| 8437 | funcion | eliminarGasto |
+| 8452 | funcion | exportarReporteExcel |
+| 8465 | funcion | exportarInventarioExcel |
+| 8494 | funcion | abrirCierreDia |
+| 8500 | funcion | confirmarCierreDia |
+| 8764 | funcion | copiarCierreDia |
+| 8857 | funcion | abrirReponerStock |
+| 8893 | funcion | copiarListaReposicion |
+| 8900 | funcion | abrirTopVentas |
+| 8911 | funcion | setTopVentasTab |
+| 8918 | funcion | renderTopVentas |
+| 8968 | funcion | simularIA |
+| 8995 | funcion | generarQR |
+| 9038 | funcion | abrirModalCliente |
+| 9052 | funcion | cerrarModalCliente |
+| 9079 | funcion | nombreTecnico |
+| 9098 | funcion | renderTiendasChips |
+| 9106 | funcion | crearTienda |
+| 9129 | funcion | actualizarControlesTiendaInventario |
+| 9186 | funcion | filtrarInventarioPorTienda |
+| 9191 | funcion | crearTiendaDesdeEmpresa |
+| 9199 | funcion | guardarConfigInventarioTienda |
+| 9208 | funcion | asignarTiendaUsuario |
+| 9217 | funcion | renderTablaUsuarios |
+| 9251 | funcion | cambiarEstadoUsuario |
+| 9258 | funcion | cambiarEstadoOrden |
+| 9282 | funcion | toggleNotifPedidos |
+| 9294 | funcion | renderPedidosPendientes |
+| 9325 | funcion | resolverPedidoAccesorio |
+| 9350 | funcion | getPos |
+| 9361 | funcion | limpiarFirma |
+| 9365 | funcion | toggleCamara |
+| 9383 | funcion | usarCelularParaFoto |
+| 9399 | funcion | apagarCamara |
+| 9411 | funcion | tomarFoto |
+| 9420 | funcion | retomarFoto |
+| 9450 | funcion | entrarModoBeta |
+| 9500 | funcion | _poblarTallerDemo |
+| 9526 | funcion | _poblarClientesDemo |
+| 9546 | funcion | _poblarInventarioDemo |
+| 9561 | funcion | _poblarCRMDemo |
+| 9572 | funcion | _poblarGraficoDemo |
+| 9600 | funcion | guardarConfigWA |
+| 9607 | funcion | iniciarTutorial |
+| 9663 | funcion | cargarEstadoPlan |
+| 9680 | funcion | guardarDatosEmpresa |
+| 9719 | funcion | mostrarRegistro |
+| 9724 | funcion | ocultarRegistro |
+| 9729 | funcion | registrarNuevoNegocio |
+| 9758 | funcion | generarNuevaLicencia |
+| 9788 | funcion | copiarCodigoManual |
+| 9819 | funcion | numeroALetras |
+| 9834 | funcion | menorDeCien |
+| 9842 | funcion | menorDeMil |
+| 9852 | funcion | convertir |
+| 9877 | funcion | abrirModalFacturacion |
+| 9892 | funcion | emitirFactura |
+| 9923 | funcion | _finEmisionFactura |
+| 9965 | funcion | toggleChat |
+| 9971 | funcion | cambiarCanalChat |
+| 9986 | funcion | cargarHistorialChatCanal |
+| 10008 | funcion | iniciarChatEnVivo |
+| 10037 | funcion | recibirMensaje |
+| 10097 | funcion | enviarMensajeChat |
+| 10124 | funcion | notificarEscritura |
+| 10130 | funcion | mostrarEscribiendo |
+| 10144 | funcion | notificarChatOrden |
+| 10164 | funcion | renderComprobanteDoc |
+| 10310 | funcion | verFacturaHistorial |
+| 10336 | funcion | _escComp |
+| 10342 | funcion | _serializarInvoicePDF |
+| 10360 | funcion | descargarComprobantePDF |
+| 10374 | funcion | _ticketInner |
+| 10437 | funcion | generarGarantiaDesdeComprobante |
+| 10461 | funcion | _emitirGarantiaPDF |
+| 10522 | funcion | construirTicketHTML |
+| 10534 | funcion | _htmlTicket |
+| 10539 | funcion | cargarLogoTicket |
+| 10554 | funcion | quitarLogoTicket |
+| 10559 | funcion | sincronizarLogoDesdeUrl |
+| 10570 | funcion | _leerOpcionesTicket |
+| 10580 | funcion | renderTicketPreview |
+| 10610 | funcion | guardarTicket |
+| 10630 | funcion | imprimirComprobanteTicket |
+| 10656 | funcion | toggleTimer |
+| 10683 | funcion | filtrarStockTecnico |
+| 10733 | funcion | usarRepuestoLab |
+| 10769 | funcion | avisarMargenNegativo |
+| 10783 | funcion | centroPunto |
+| 10788 | funcion | construirPuntosPatron |
+| 10805 | funcion | tocarPunto |
+| 10814 | funcion | dibujarLineasPatron |
+| 10825 | funcion | borrarPatron |
+| 10832 | funcion | pinTecla |
+| 10836 | funcion | pinBorrar |
+| 10841 | funcion | cambiarTipoBloqueo |
+| 10852 | funcion | abrirBloqueoEquipo |
+| 10860 | funcion | guardarBloqueoEquipo |
+| 10865 | funcion | guardarBloqueoEquipoActual |
+| 10882 | funcion | abrirRepuestoExterno |
+| 10901 | funcion | registrarRepuestoExterno |
+| 10938 | funcion | abrirCobroAdicional |
+| 10948 | funcion | guardarCobroAdicional |
+| 10976 | funcion | abrirReporteComprasDia |
+| 11027 | funcion | buscarOrdenLab |
+| 11092 | funcion | holoRoundedRectShape |
+| 11107 | funcion | holoSlabGeometry |
+| 11113 | funcion | initHologramaLab |
+| 11198 | funcion | holoCrearCajaFoto |
+| 11237 | funcion | holoConstruirCelular |
+| 11365 | funcion | holoSlotAutomatico |
+| 11371 | funcion | holoCrearEtiqueta |
+| 11395 | funcion | holoCrearPiezaDinamica |
+| 11431 | funcion | holoEliminarPiezaDeEscena |
+| 11446 | funcion | holoLimpiarTodasLasPiezas |
+| 11461 | funcion | holoEliminarPieza |
+| 11484 | funcion | holoDeshacerBorrado |
+| 11497 | funcion | holoRenombrarPieza |
+| 11528 | funcion | holoRenderListaPiezas |
+| 11557 | funcion | holoBuscarPieza |
+| 11570 | funcion | holoOrdenarAutomatico |
+| 11581 | funcion | holoResize |
+| 11591 | funcion | holoToggleFullscreen |
+| 11608 | funcion | holoAnimar |
+| 11620 | funcion | holoAplicarFactor |
+| 11626 | funcion | holoSetExplode |
+| 11647 | funcion | holoRegistrarPickTargets |
+| 11657 | funcion | holoActualizarMouseNDC |
+| 11663 | funcion | holoConfigurarDragPiezas |
+| 11726 | funcion | holoAplicarColor |
+| 11748 | funcion | holoTogglePieza |
+| 11753 | funcion | holoReset |
+| 11794 | funcion | holoGiroExtraerCuadros |
+| 11830 | funcion | holoGiroMostrar |
+| 11850 | funcion | holoGiroConectarArrastre |
+| 11875 | funcion | holoAbrirGiro |
+| 11888 | funcion | holoCerrarGiro |
+| 11895 | funcion | holoAbrirGiroDePieza |
+| 11910 | funcion | holoGiroToggleAyuda |
+| 11915 | funcion | holoGiroDesdeArchivo |
+| 11947 | funcion | _holoDataURLaBytes |
+| 11955 | funcion | holoGiroGuardar |
+| 11999 | funcion | holoGiroCargarGuardado |
+| 12015 | funcion | holoObtenerCaraFoto |
+| 12028 | funcion | holoNormalMapDesdeImagen |
+| 12065 | funcion | holoAplicarMediaDesdeURL |
+| 12110 | funcion | holoCargarFotosDelModelo |
+| 12163 | funcion | holoToggleModoGuiado |
+| 12172 | funcion | holoActualizarPanelGuiado |
+| 12183 | funcion | holoResetCapturaParcial |
+| 12198 | funcion | holoAvanzarGuiado |
+| 12210 | funcion | holoSaltarCaraGuiada |
+| 12214 | funcion | holoTerminarGuiado |
+| 12219 | funcion | holoAbrirModalFoto |
+| 12247 | funcion | holoCerrarModalFoto |
+| 12279 | funcion | holoToggleAnotacion |
+| 12292 | funcion | holoRedibujarAnotacion |
+| 12324 | funcion | holoCambiarModo |
+| 12336 | funcion | holoToggleCamara |
+| 12359 | funcion | holoUsarCelularParaFoto |
+| 12373 | funcion | holoApagarCamaraFoto |
+| 12386 | funcion | holoTomarFoto |
+| 12402 | funcion | holoIniciarGrabacion |
+| 12428 | funcion | holoDetenerGrabacion |
+| 12432 | funcion | holoRetomarFoto |
+| 12443 | funcion | holoGuardarFoto |
+| 12505 | funcion | holoAplicarEstadisticasComunidad |
+| 12521 | funcion | holoAbrirHistorialTaller |
+| 12544 | funcion | holoAbrirSelectorModelos |
+| 12555 | funcion | holoRenderListaModelos |
+| 12572 | funcion | holoFiltrarListaModelos |
+| 12577 | funcion | holoSeleccionarModeloGuardado |
+| 12584 | funcion | holoAbrirModelosSimilares |
+| 12590 | funcion | holoBuscarModelosSimilares |
+| 12616 | funcion | holoReportarPieza |
+| 12628 | funcion | holoCompararPieza |
+| 12649 | funcion | holoGenerarReporte |
+| 12690 | funcion | holoCapturarPantalla |
+| 12712 | funcion | holoSugerirNombrePieza |
+| 12724 | funcion | holoGrabarNotaVoz |
+| 12786 | funcion | guardarReparacionLab |
+| 12817 | funcion | abrirSoftwareAmbicion |
+| 12867 | funcion | generarCodigoSalaCamara |
+| 12873 | funcion | emparejarCelular |
+| 13026 | funcion | alternarCamaraCelular |
+| 13035 | funcion | cerrarModalCamaraCelular |
+| 13046 | funcion | desconectarCamaraCelular |
+| 13072 | funcion | abrirEstudioGrabacion |
+| 13092 | funcion | cerrarEstudioGrabacion |
+| 13108 | funcion | listarDispositivosGrabacion |
+| 13138 | funcion | guardarConfigGrabacion |
+| 13152 | funcion | cargarConfigGrabacion |
+| 13154 | funcion | aplicarConfigGuardada |
+| 13169 | funcion | videoDeStream |
+| 13178 | funcion | videoDeArchivo |
+| 13188 | funcion | encenderEstudio |
+| 13247 | funcion | mostrarEstadoTransmision |
+| 13260 | funcion | apagarEstudio |
+| 13284 | funcion | cambiarEscena |
+| 13298 | funcion | marcarEscenaActiva |
+| 13307 | funcion | dibujarCover |
+| 13315 | funcion | dibujarContain |
+| 13323 | funcion | dibujarCamaraConMarco |
+| 13331 | funcion | dibujarBucle |
+| 13380 | funcion | alternarGrabacion |
+| 13446 | funcion | alternarTransmision |
+| 13542 | funcion | iniciarConexionWebRTC |
+| 13626 | funcion | dpNum |
+| 13635 | funcion | dpArquitecturaDeModelo |
+| 13645 | funcion | dpReglasDeterministas |
+| 13722 | funcion | dpEvaluarConsumo |
+| 13747 | funcion | dpLeerMediciones |
+| 13768 | funcion | dpDetectarArquitectura |
+| 13775 | funcion | dpEvaluar |
+| 13805 | funcion | abrirDiagnosticoPlaca |
+| 13825 | funcion | cerrarDiagnosticoPlaca |
+| 13829 | funcion | dpReiniciarTodo |
+| 13842 | funcion | dpConfigurarInputDecimal |
+| 13866 | funcion | avanzarRuta |
+| 13898 | funcion | finalizarRuta |
+| 13922 | funcion | reiniciarRuta |
+| 13952 | funcion | dpGenerarInforme |
+| 14014 | funcion | dpPintarInforme |
+| 14036 | funcion | dpEscapar |
+| 14042 | funcion | dpInsertarBitacora |
+| 14062 | funcion | calcularOhm |
+| 14088 | funcion | limpiarOhm |
+| 14097 | funcion | cargarPreviewAvatar |
+| 14115 | funcion | guardarMiPerfil |
+| 14148 | funcion | procesarImagenInventario |
+| 14158 | funcion | convertirABase64 |
+| 14183 | funcion | diagImei |
+| 14190 | funcion | pintarDiagImei |
+| 14195 | funcion | toggleDiagImei |
+| 14207 | funcion | obtenerLectorImei |
+| 14220 | funcion | obtenerLectorFotoImei |
+| 14233 | funcion | procesarFotoImeiRecibida |
+| 14241 | funcion | probarFotoImeiDesdeArchivo |
+| 14260 | funcion | analizarImagenImei |
+| 14306 | funcion | normalizarImei |
+| 14314 | funcion | luhnImeiValido |
+| 14325 | funcion | pareceImei |
+| 14337 | funcion | extraerCandidatosImei |
+| 14382 | funcion | actualizarEstadoScannerImei |
+| 14389 | funcion | limpiarCandidatoOcrImei |
+| 14403 | funcion | procesarCodigoDetectadoImei |
+| 14440 | funcion | cargarTesseractScript |
+| 14453 | funcion | obtenerWorkerOcrImei |
+| 14477 | funcion | prepararImagenOcrImei |
+| 14516 | funcion | resolverTextoOcrImei |
+| 14542 | funcion | mostrarSugerenciaOcrImei |
+| 14553 | funcion | confirmarOcrImei |
+| 14560 | funcion | descartarOcrImei |
+| 14572 | funcion | iniciarOcrFallbackImei |
+| 14597 | funcion | detenerOcrFallbackImei |
+| 14604 | funcion | poblarSelectorCamarasImei |
+| 14617 | funcion | cambiarCamaraLaptopImei |
+| 14630 | funcion | abrirScannerImei |
+| 14670 | funcion | usarCelularParaImei |
+| 14698 | funcion | cerrarScannerImei |
+| 14703 | funcion | detenerScannerImei |
+| 14745 | funcion | confirmarImportacionIA |
+| 14764 | funcion | abrirModalCategoriaExcel |
+| 14772 | funcion | cerrarModalCategoriaExcel |
+| 14780 | funcion | confirmarCategoriaExcel |
+| 14787 | funcion | procesarExcelInventario |
+| 14903 | funcion | detectarColumnas |
+| 15118 | funcion | confirmarImportacionExcel |
+| 15138 | funcion | consultarCopilotoLab |
+| 15258 | funcion | mostrarCargando |
+| 15277 | funcion | cerrarSesion |
+| 15300 | funcion | generarResumenIA |
+| 15326 | funcion | marcarAsistenciaManual |
+| 15398 | funcion | registrarFeed |
+| 15409 | funcion | reportarActividadImportante |
+| 15424 | funcion | enviarAlertaGerencial |
+| 15445 | funcion | incrementarBadgeChat |
+| 15456 | funcion | limpiarBadgeChat |
+| 15465 | funcion | mostrarPasoRecuperarCodigo |
+| 15483 | funcion | toggleRecuperarPassword |
+| 15503 | funcion | enviarCorreoRecuperacion |
+| 15545 | funcion | confirmarRecuperacionCorreo |
+| 15638 | funcion | abrirModalCambiarPassword |
+| 15648 | funcion | cerrarModalCambiarPassword |
+| 15652 | funcion | cambiarMiPassword |
+| 15694 | funcion | toggleMFAView |
+| 15713 | funcion | moverAlSiguiente |
+| 15729 | funcion | manejarRetroceso |
+| 15736 | funcion | cancelar2FA |
+| 15742 | funcion | verificarCodigo2FA |
+| 15836 | funcion | cambiarFuenteModelos |
+| 15880 | funcion | inicializarSelectorMarcas |
+| 15916 | funcion | abrirSelectorModelos |
+| 15975 | funcion | cerrarSelectorModelos |
+| 15979 | funcion | seleccionarMarca |
+| 15990 | funcion | filtrarYRenderizarModelos |
+| 16067 | funcion | agregarModeloNuevo |
+| 16078 | funcion | cerrarModalAgregarModelo |
+| 16083 | funcion | confirmarAgregarModeloNuevo |
+| 16108 | funcion | seleccionarModelo |
+| 16176 | funcion | combinarSubcategorias |
+| 16183 | funcion | poblarSelectSubcategoria |
+| 16191 | funcion | manejarSeleccionSubcategoria |
+| 16203 | funcion | cambiarRegCategoria |
+| 16256 | funcion | agregarSugerenciaNombre |
+| 16332 | funcion | renderizarGruposCompatibilidad |
+| 16382 | funcion | abrirModalNuevoGrupo |
+| 16396 | funcion | editarGrupoCompat |
+| 16413 | funcion | cerrarModalGrupoCompat |
+| 16419 | funcion | abrirSelectorModelosParaGrupo |
+| 16423 | funcion | agregarMiembroCompatBuilder |
+| 16442 | funcion | quitarMiembroCompatBuilder |
+| 16447 | funcion | renderChipsCompatBuilder |
+| 16462 | funcion | guardarGrupoCompat |
+| 16489 | funcion | abrirModalImportarCompat |
+| 16502 | funcion | cerrarModalImportarCompat |
+| 16508 | funcion | cambiarTabImportCompat |
+| 16520 | funcion | procesarArchivoExcelCompat |
+| 16580 | funcion | procesarArchivoIACompat |
+| 16615 | funcion | renderTablaImportCompat |
+| 16667 | funcion | abrirSelectorModelosParaFilaImport |
+| 16672 | funcion | agregarMiembroAFilaImport |
+| 16685 | funcion | quitarMiembroFilaImport |
+| 16691 | funcion | quitarFilaImport |
+| 16696 | funcion | confirmarImportacionCompat |
+| 16722 | funcion | eliminarGrupoCompat |
+| 16735 | funcion | revisarSugerenciaCompatibilidad |
+| 16772 | funcion | filtrarInventario |
+| 16784 | funcion | poblarFiltroSubcategoria |
+| 16798 | funcion | renderizarProductosFiltrados |
+| 16899 | funcion | abrirModalEtiqueta |
+| 16921 | funcion | imprimirEtiquetaFinal |
+| 16944 | funcion | previsualizarFotoDetalle |
+| 16962 | funcion | abrirVerTiendaProducto |
+| 17021 | funcion | cerrarVerTiendaProducto |
+| 17026 | funcion | irAEditarProductoDesdeTienda |
+| 17033 | funcion | agregarDesdeVerTienda |
+| 17039 | funcion | abrirDetalleProducto |
+| 17106 | funcion | cargarHistorialDetalle |
+| 17136 | funcion | cerrarDetalleProducto |
+| 17141 | funcion | toggleCostosPorCategoria |
+| 17154 | funcion | refrescarDetSubcategoria |
+| 17169 | funcion | verificarCambiosDetalle |
+| 17202 | funcion | guardarDetalleProducto |
+| 17268 | funcion | toggleAjusteStock |
+| 17279 | funcion | guardarAjusteStock |
+| 17329 | funcion | procesarFotoProveedor |
+| 17341 | funcion | cargarProveedores |
+| 17387 | funcion | renderizarProveedores |
+| 17421 | funcion | guardarProveedor |
+| 17462 | funcion | eliminarProveedor |
+| 17490 | funcion | cargarPanelLicencias |
+| 17558 | funcion | guardarLicencia |
+| 17567 | funcion | sumarDiasLicencia |
+| 17571 | funcion | borrarCodigoLicencia |
+| 17588 | funcion | cargarModelosPendientes |
+| 17637 | funcion | usarSugerenciaIA |
+| 17644 | funcion | resolverModelo |
+| 17665 | funcion | cargarResellersAdmin |
+| 17723 | funcion | abrirModalReseller |
+| 17733 | funcion | editarReseller |
+| 17743 | funcion | guardarResellerAdmin |
+| 17768 | funcion | eliminarReseller |
+| 17838 | funcion | aplicarFiltroTaller |
+| 17854 | funcion | limpiarFiltroTaller |
+| 17861 | funcion | filtrarTablaTaller |
+| 17862 | funcion | filtrarTallerPorEstado |
+| 17868 | funcion | actualizarKPIsTaller |
+| 17892 | funcion | filtrarTablaClientes |
+| 17904 | funcion | actualizarKPIClientes |
+| 17916 | funcion | abrirModalEvento |
+| 17920 | funcion | guardarEvento |
+| 17954 | funcion | navegarSemana |
+| 17994 | funcion | abrirGeneradorLicencia |
+| 17997 | funcion | cerrarGeneradorLicencia |
+| 18013 | funcion | irADescargarActualizacion |
+| 18023 | funcion | instalarActualizacionAhora |
+| 18983 | funcion | alternarAyudante |
+| 18998 | funcion | actualizarBotonAyudante |
+| 19007 | funcion | hablarAyudante |
+| 19039 | funcion | programarCierreAyudante |
+| 19045 | funcion | ocultarAyudante |
+| 19132 | funcion | coincideFrase |
+| 19378 | funcion | emocionJP |
+| 19389 | funcion | autodestruccionJP |
+| 19410 | funcion | responderComando |
+| 19439 | funcion | sorprendemeJP |
+| 19470 | funcion | revisarNegocio |
+| 19539 | funcion | vigilarNegocio |
+| 19566 | funcion | iniciarVigilancia |
+| 19586 | funcion | sinDatosJP |
+| 19595 | funcion | jpVentasDeHoy |
+| 19620 | funcion | jpMejorCliente |
+| 19645 | funcion | jpModelosMasReparados |
+| 19668 | funcion | jpComisionTecnico |
+| 19692 | funcion | jpPorCobrar |
+| 19716 | funcion | revisarOrdenEnCurso |
+| 19787 | funcion | programarRevisionOrden |
+| 19798 | funcion | cargarVozJP |
+| 19815 | funcion | textoParaVoz |
+| 19827 | funcion | hablarEnVozAlta |
+| 19841 | funcion | alternarVozJP |
+| 19857 | funcion | actualizarBotonVoz |
+| 19872 | funcion | posicionGuardadaJP |
+| 19884 | funcion | aplicarPosicionGuardadaJP |
+| 19896 | funcion | iniciarArrastreJP |
+| 19969 | funcion | celebrarOrdenGuardada |
+| 20004 | funcion | revisarHitosDelDia |
+| 20052 | funcion | jpDameAnimo |
+| 20096 | funcion | modoFiestaJP |
+| 20111 | funcion | lanzarConfeti |
+| 20129 | funcion | jpComoVoyHoy |
+| 20155 | funcion | jpAdivinaNumero |
+| 20166 | funcion | jpCaraOSello |
+| 20223 | funcion | iniciarTutorial |
+| 20235 | funcion | mostrarPasoTutorial |
+| 20264 | funcion | pasoTutorial |
+| 20273 | funcion | terminarTutorial |
+| 20288 | funcion | menuTutoriales |
+| 20300 | funcion | consejoHtml |
+| 20306 | funcion | normalizar |
+| 20312 | funcion | buscarTema |
+| 20343 | funcion | elementoObjetivo |
+| 20352 | funcion | resaltarElemento |
+| 20365 | funcion | quitarResaltado |
+| 20370 | funcion | posarEnElemento |
+| 20416 | funcion | volverASuCasa |
+| 20428 | funcion | explicarTema |
+| 20439 | funcion | explicarTemaPorId |
+| 20444 | funcion | preguntarAlAyudante |
+| 20472 | funcion | listaTemasHtml |
+| 20477 | funcion | mostrarIndiceAyudante |
+| 20485 | funcion | numDe |
+| 20493 | funcion | explicarMetricas |
 
 
 ## index.html — funcion (arrow)
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 6408 | funcion (arrow) | setVis |
-| 6980 | funcion (arrow) | setChk |
-| 7536 | funcion (arrow) | setNum |
-| 8277 | funcion (arrow) | badgeMetodo |
-| 10195 | funcion (arrow) | chk |
-| 11441 | funcion (arrow) | ok |
-| 11480 | funcion (arrow) | mover |
-| 11488 | funcion (arrow) | iniciar |
-| 11489 | funcion (arrow) | soltar |
-| 11707 | funcion (arrow) | alListo |
-| 12259 | funcion (arrow) | renderLado |
-| 12781 | funcion (arrow) | set |
-| 13434 | funcion (arrow) | leerLab |
-| 14825 | funcion (arrow) | esCierre |
-| 15625 | funcion (arrow) | aItem |
-| 19403 | funcion (arrow) | elegir |
-| 20187 | funcion (arrow) | ocupado |
-| 20188 | funcion (arrow) | libre |
+| 6633 | funcion (arrow) | setVis |
+| 7251 | funcion (arrow) | setChk |
+| 7826 | funcion (arrow) | setNum |
+| 8567 | funcion (arrow) | badgeMetodo |
+| 10571 | funcion (arrow) | chk |
+| 11817 | funcion (arrow) | ok |
+| 11856 | funcion (arrow) | mover |
+| 11864 | funcion (arrow) | iniciar |
+| 11865 | funcion (arrow) | soltar |
+| 12083 | funcion (arrow) | alListo |
+| 12635 | funcion (arrow) | renderLado |
+| 13157 | funcion (arrow) | set |
+| 13810 | funcion (arrow) | leerLab |
+| 15201 | funcion (arrow) | esCierre |
+| 16001 | funcion (arrow) | aItem |
+| 19801 | funcion (arrow) | elegir |
+| 20585 | funcion (arrow) | ocupado |
+| 20586 | funcion (arrow) | libre |
 
 
 ## index.html — ipc (renderer)
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 2536 | ipc (renderer) | abrir-carpeta |
-| 2550 | ipc (renderer) | abrir-carpeta |
-| 3358 | ipc (renderer) | abrir-carpeta-plantillas |
-| 5455 | ipc (renderer) | abrir-carpeta-grabaciones |
-| 6065 | ipc (renderer) | registrar-error-renderer |
-| 6078 | ipc (renderer) | registrar-error-renderer |
-| 6139 | ipc (renderer) | iniciar-sesion-token |
-| 6161 | ipc (renderer) | login-respuesta |
-| 6164 | ipc (renderer) | iniciar-sesion |
-| 6181 | ipc (renderer) | login-respuesta |
-| 6250 | ipc (renderer) | resultado-2fa |
-| 6336 | ipc (renderer) | pedir-datos-empresa |
-| 6451 | ipc (renderer) | obtener-modelos-pendientes |
-| 6453 | ipc (renderer) | obtener-panel-licencias |
-| 6462 | ipc (renderer) | obtener-caja-errores |
-| 6469 | ipc (renderer) | obtener-clientes |
-| 6474 | ipc (renderer) | analisis-crm |
-| 6476 | ipc (renderer) | obtener-tecnicos |
-| 6478 | ipc (renderer) | obtener-tecnicos |
-| 6479 | ipc (renderer) | obtener-ordenes |
-| 6480 | ipc (renderer) | listar-pedidos-accesorios-pendientes |
-| 6483 | ipc (renderer) | obtener-productos |
-| 6484 | ipc (renderer) | obtener-subcategorias-custom |
-| 6485 | ipc (renderer) | obtener-grupos-compatibilidad |
-| 6488 | ipc (renderer) | obtener-productos |
-| 6493 | ipc (renderer) | obtener-grupos-compatibilidad |
-| 6496 | ipc (renderer) | obtener-productos |
-| 6497 | ipc (renderer) | obtener-devoluciones |
-| 6502 | ipc (renderer) | obtener-facturas |
-| 6512 | ipc (renderer) | obtener-usuarios |
-| 6513 | ipc (renderer) | obtener-tiendas |
-| 6517 | ipc (renderer) | pedir-datos-empresa |
-| 6553 | ipc (renderer) | obtener-monitor-actividad |
-| 6556 | ipc (renderer) | monitor-actividad-respuesta |
-| 6590 | ipc (renderer) | obtener-caja-errores |
-| 6593 | ipc (renderer) | caja-errores-respuesta |
-| 6638 | ipc (renderer) | resolver-error-app |
-| 6641 | ipc (renderer) | error-app-resuelto |
-| 6647 | ipc (renderer) | lista-de-facturas |
-| 6683 | ipc (renderer) | buscar-facturas-devolucion |
-| 6687 | ipc (renderer) | resultado-busqueda-facturas-devolucion |
-| 6900 | ipc (renderer) | registrar-devolucion |
-| 6903 | ipc (renderer) | devolucion-registrada |
-| 6911 | ipc (renderer) | obtener-devoluciones |
-| 6912 | ipc (renderer) | obtener-productos |
-| 6921 | ipc (renderer) | obtener-devoluciones |
-| 6930 | ipc (renderer) | lista-devoluciones |
-| 6960 | ipc (renderer) | datos-empresa-respuesta |
-| 7048 | ipc (renderer) | buscar-clientes |
-| 7050 | ipc (renderer) | clientes-sugeridos |
-| 7063 | ipc (renderer) | sugerir-stock-modelo |
-| 7070 | ipc (renderer) | stock-sugerido-modelo |
-| 7162 | ipc (renderer) | guardar-orden |
-| 7164 | ipc (renderer) | guardar-orden |
-| 7253 | ipc (renderer) | subir-foto-producto |
-| 7281 | ipc (renderer) | nuevo-producto-sql |
-| 7297 | ipc (renderer) | crear-usuario-nuevo |
-| 7313 | ipc (renderer) | actualizar-cliente |
-| 7315 | ipc (renderer) | guardar-cliente |
-| 7319 | ipc (renderer) | resultado-cliente |
-| 7323 | ipc (renderer) | obtener-clientes |
-| 7327 | ipc (renderer) | cliente-actualizado |
-| 7331 | ipc (renderer) | obtener-clientes |
-| 7335 | ipc (renderer) | resultado-guardado |
-| 7394 | ipc (renderer) | producto-guardado |
-| 7402 | ipc (renderer) | eliminar-producto |
-| 7405 | ipc (renderer) | producto-eliminado |
-| 7408 | ipc (renderer) | obtener-productos |
-| 7414 | ipc (renderer) | resultado-usuario |
-| 7415 | ipc (renderer) | obtener-usuarios |
-| 7422 | ipc (renderer) | lista-de-ordenes |
-| 7654 | ipc (renderer) | obtener-accesorios-orden |
-| 7657 | ipc (renderer) | accesorios-de-la-orden |
-| 7671 | ipc (renderer) | asignar-tecnico-orden |
-| 7674 | ipc (renderer) | lista-de-productos |
-| 7810 | ipc (renderer) | registrar-venta-desktop |
-| 7888 | ipc (renderer) | imprimir-documento |
-| 7908 | ipc (renderer) | imprimir-documento |
-| 7912 | ipc (renderer) | venta-desktop-resultado |
-| 7920 | ipc (renderer) | obtener-productos |
-| 7942 | ipc (renderer) | subcategorias-custom-lista |
-| 7955 | ipc (renderer) | obtener-datos-reporte |
-| 7991 | ipc (renderer) | datos-reporte |
-| 8129 | ipc (renderer) | registrar-gasto |
-| 8137 | ipc (renderer) | gasto-registrado |
-| 8141 | ipc (renderer) | obtener-datos-reporte |
-| 8148 | ipc (renderer) | eliminar-gasto |
-| 8151 | ipc (renderer) | gasto-eliminado |
-| 8154 | ipc (renderer) | obtener-datos-reporte |
-| 8166 | ipc (renderer) | exportar-reporte-excel |
-| 8169 | ipc (renderer) | reporte-excel-generado |
-| 8190 | ipc (renderer) | exportar-inventario-excel |
-| 8193 | ipc (renderer) | exportar-inventario-excel-res |
-| 8207 | ipc (renderer) | obtener-cierre-dia |
-| 8212 | ipc (renderer) | obtener-cierre-dia |
-| 8216 | ipc (renderer) | cierre-dia-datos |
-| 8615 | ipc (renderer) | obtener-top-ventas |
-| 8659 | ipc (renderer) | top-ventas-data |
-| 8690 | ipc (renderer) | ia-recepcion |
-| 8694 | ipc (renderer) | respuesta-ia-recepcion |
-| 8712 | ipc (renderer) | datos-crm |
-| 8728 | ipc (renderer) | lista-de-clientes |
-| 8770 | ipc (renderer) | lista-de-tecnicos |
-| 8795 | ipc (renderer) | tecnico-asignado |
-| 8798 | ipc (renderer) | obtener-ordenes |
-| 8819 | ipc (renderer) | crear-tienda |
-| 8822 | ipc (renderer) | tienda-creada |
-| 8826 | ipc (renderer) | obtener-tiendas |
-| 8832 | ipc (renderer) | lista-de-tiendas |
-| 8839 | ipc (renderer) | asignar-tienda-usuario |
-| 8842 | ipc (renderer) | tienda-asignada |
-| 8843 | ipc (renderer) | obtener-usuarios |
-| 8876 | ipc (renderer) | lista-de-usuarios |
-| 8881 | ipc (renderer) | cambiar-estado-usuario |
-| 8883 | ipc (renderer) | resultado-cambio-estado |
-| 8889 | ipc (renderer) | actualizar-estado-orden |
-| 8906 | ipc (renderer) | orden-actualizada |
-| 8908 | ipc (renderer) | obtener-ordenes |
-| 8956 | ipc (renderer) | resolver-pedido-accesorio |
-| 8959 | ipc (renderer) | pedidos-accesorios-pendientes |
-| 8961 | ipc (renderer) | resultado-pedido-accesorio |
-| 8964 | ipc (renderer) | obtener-ordenes |
-| 8968 | ipc (renderer) | listar-pedidos-accesorios-pendientes |
-| 8972 | ipc (renderer) | listar-pedidos-accesorios-pendientes |
-| 9299 | ipc (renderer) | obtener-estado-plan |
-| 9302 | ipc (renderer) | estado-plan-respuesta |
-| 9332 | ipc (renderer) | guardar-datos-empresa |
-| 9335 | ipc (renderer) | resultado-datos-empresa |
-| 9363 | ipc (renderer) | registrar-nuevo-cliente-saas |
-| 9371 | ipc (renderer) | registro-saas-respuesta |
-| 9386 | ipc (renderer) | crear-codigo-automatico |
-| 9388 | ipc (renderer) | crear-codigo-automatico |
-| 9392 | ipc (renderer) | codigo-creado-exito |
-| 9536 | ipc (renderer) | emitir-factura-saas |
-| 9781 | ipc (renderer) | factura-emitida-error |
-| 9913 | ipc (renderer) | factura-emitida-exito |
-| 9986 | ipc (renderer) | imprimir-documento |
-| 10141 | ipc (renderer) | imprimir-documento |
-| 10251 | ipc (renderer) | guardar-datos-empresa |
-| 10256 | ipc (renderer) | imprimir-documento |
-| 10264 | ipc (renderer) | documento-impreso |
-| 10321 | ipc (renderer) | buscar-stock-tecnico |
-| 10324 | ipc (renderer) | resultados-stock-tecnico |
-| 10366 | ipc (renderer) | usar-repuesto-lab |
-| 10376 | ipc (renderer) | repuesto-usado-lab |
-| 10537 | ipc (renderer) | registrar-repuesto-externo |
-| 10548 | ipc (renderer) | repuesto-externo-registrado |
-| 10584 | ipc (renderer) | agregar-cobro-adicional |
-| 10587 | ipc (renderer) | cobro-adicional-agregado |
-| 10594 | ipc (renderer) | obtener-ordenes |
-| 10603 | ipc (renderer) | obtener-compras-externas-dia |
-| 10606 | ipc (renderer) | compras-externas-dia |
-| 10662 | ipc (renderer) | buscar-orden-id |
-| 10667 | ipc (renderer) | respuesta-orden-id |
-| 11100 | ipc (renderer) | borrar-pieza-modelo |
-| 11130 | ipc (renderer) | renombrar-pieza-modelo |
-| 11600 | ipc (renderer) | guardar-foto-pieza-cache |
-| 11601 | ipc (renderer) | subir-foto-pieza |
-| 11749 | ipc (renderer) | leer-fotos-pieza-cache-modelo |
-| 11756 | ipc (renderer) | buscar-fotos-modelo |
-| 11767 | ipc (renderer) | guardar-foto-pieza-cache |
-| 11863 | ipc (renderer) | sugerencias-nombres-pieza |
-| 12094 | ipc (renderer) | guardar-foto-pieza-cache |
-| 12110 | ipc (renderer) | subir-foto-pieza |
-| 12135 | ipc (renderer) | estadisticas-fallas-modelo |
-| 12154 | ipc (renderer) | historial-modelo-taller |
-| 12174 | ipc (renderer) | listar-modelos-con-fotos |
-| 12225 | ipc (renderer) | buscar-piezas-similares |
-| 12246 | ipc (renderer) | reportar-pieza-modelo |
-| 12247 | ipc (renderer) | reportar-pieza-modelo |
-| 12262 | ipc (renderer) | buscar-fotos-modelo |
-| 12279 | ipc (renderer) | buscar-fotos-modelo |
-| 12303 | ipc (renderer) | imprimir-documento |
-| 12306 | ipc (renderer) | documento-impreso |
-| 12366 | ipc (renderer) | transcribir-audio-pieza |
-| 12421 | ipc (renderer) | actualizar-bitacora-estado |
-| 12448 | ipc (renderer) | abrir-ambicion |
-| 12454 | ipc (renderer) | ambicion-bloqueado |
-| 12752 | ipc (renderer) | listar-fuentes-pantalla |
-| 12841 | ipc (renderer) | elegir-fuente-pantalla |
-| 13035 | ipc (renderer) | guardar-grabacion |
-| 13089 | ipc (renderer) | actualizar-modo-transmision |
-| 13116 | ipc (renderer) | actualizar-modo-transmision |
-| 13203 | ipc (renderer) | ambicion-resultado |
-| 13219 | ipc (renderer) | abrir-log-ambicion |
-| 13229 | ipc (renderer) | bitacora-actualizada |
-| 13233 | ipc (renderer) | obtener-ordenes |
-| 13596 | ipc (renderer) | diagnostico-placa-ia |
-| 13616 | ipc (renderer) | diagnostico-placa-resultado |
-| 13748 | ipc (renderer) | guardar-mi-perfil |
-| 13756 | ipc (renderer) | perfil-guardado-exito |
-| 13779 | ipc (renderer) | analizar-documento-ia |
-| 14342 | ipc (renderer) | respuesta-analisis-ia |
-| 14374 | ipc (renderer) | nuevo-producto-sql |
-| 14379 | ipc (renderer) | obtener-productos |
-| 14509 | ipc (renderer) | preview-excel-inventario |
-| 14692 | ipc (renderer) | preview-excel-resultado |
-| 14745 | ipc (renderer) | importar-excel-inventario |
-| 14748 | ipc (renderer) | resultado-importacion-excel |
+| 2584 | ipc (renderer) | abrir-carpeta |
+| 2598 | ipc (renderer) | abrir-carpeta |
+| 3406 | ipc (renderer) | abrir-carpeta-plantillas |
+| 5577 | ipc (renderer) | abrir-carpeta-grabaciones |
+| 6187 | ipc (renderer) | registrar-error-renderer |
+| 6200 | ipc (renderer) | registrar-error-renderer |
+| 6255 | ipc (renderer) | obtener-novedades |
+| 6262 | ipc (renderer) | iniciar-sesion-token |
+| 6276 | ipc (renderer) | novedades-respuesta |
+| 6322 | ipc (renderer) | login-respuesta |
+| 6325 | ipc (renderer) | iniciar-sesion |
+| 6342 | ipc (renderer) | login-respuesta |
+| 6456 | ipc (renderer) | iniciar-sesion |
+| 6459 | ipc (renderer) | sesion-expulsada |
+| 6474 | ipc (renderer) | resultado-2fa |
+| 6560 | ipc (renderer) | pedir-datos-empresa |
+| 6561 | ipc (renderer) | obtener-tiendas |
+| 6676 | ipc (renderer) | obtener-modelos-pendientes |
+| 6678 | ipc (renderer) | obtener-panel-licencias |
+| 6687 | ipc (renderer) | obtener-caja-errores |
+| 6694 | ipc (renderer) | obtener-clientes |
+| 6699 | ipc (renderer) | analisis-crm |
+| 6701 | ipc (renderer) | obtener-tecnicos |
+| 6703 | ipc (renderer) | obtener-tecnicos |
+| 6704 | ipc (renderer) | obtener-ordenes |
+| 6705 | ipc (renderer) | listar-pedidos-accesorios-pendientes |
+| 6708 | ipc (renderer) | obtener-tiendas |
+| 6710 | ipc (renderer) | obtener-productos |
+| 6711 | ipc (renderer) | obtener-subcategorias-custom |
+| 6712 | ipc (renderer) | obtener-grupos-compatibilidad |
+| 6716 | ipc (renderer) | obtener-tiendas |
+| 6720 | ipc (renderer) | obtener-productos |
+| 6725 | ipc (renderer) | obtener-grupos-compatibilidad |
+| 6728 | ipc (renderer) | obtener-productos |
+| 6729 | ipc (renderer) | obtener-devoluciones |
+| 6734 | ipc (renderer) | obtener-facturas |
+| 6744 | ipc (renderer) | obtener-usuarios |
+| 6745 | ipc (renderer) | obtener-tiendas |
+| 6749 | ipc (renderer) | pedir-datos-empresa |
+| 6785 | ipc (renderer) | obtener-monitor-actividad |
+| 6788 | ipc (renderer) | monitor-actividad-respuesta |
+| 6822 | ipc (renderer) | obtener-caja-errores |
+| 6825 | ipc (renderer) | caja-errores-respuesta |
+| 6876 | ipc (renderer) | resolver-error-app |
+| 6885 | ipc (renderer) | analizar-error-ia |
+| 6894 | ipc (renderer) | analizar-error-ia-respuesta |
+| 6912 | ipc (renderer) | error-app-resuelto |
+| 6918 | ipc (renderer) | lista-de-facturas |
+| 6954 | ipc (renderer) | buscar-facturas-devolucion |
+| 6958 | ipc (renderer) | resultado-busqueda-facturas-devolucion |
+| 7171 | ipc (renderer) | registrar-devolucion |
+| 7174 | ipc (renderer) | devolucion-registrada |
+| 7182 | ipc (renderer) | obtener-devoluciones |
+| 7183 | ipc (renderer) | obtener-productos |
+| 7192 | ipc (renderer) | obtener-devoluciones |
+| 7201 | ipc (renderer) | lista-devoluciones |
+| 7231 | ipc (renderer) | datos-empresa-respuesta |
+| 7323 | ipc (renderer) | buscar-clientes |
+| 7325 | ipc (renderer) | clientes-sugeridos |
+| 7338 | ipc (renderer) | sugerir-stock-modelo |
+| 7345 | ipc (renderer) | stock-sugerido-modelo |
+| 7437 | ipc (renderer) | guardar-orden |
+| 7439 | ipc (renderer) | guardar-orden |
+| 7528 | ipc (renderer) | subir-foto-producto |
+| 7562 | ipc (renderer) | nuevo-producto-sql |
+| 7580 | ipc (renderer) | crear-usuario-nuevo |
+| 7596 | ipc (renderer) | actualizar-cliente |
+| 7598 | ipc (renderer) | guardar-cliente |
+| 7602 | ipc (renderer) | resultado-cliente |
+| 7606 | ipc (renderer) | obtener-clientes |
+| 7610 | ipc (renderer) | cliente-actualizado |
+| 7614 | ipc (renderer) | obtener-clientes |
+| 7618 | ipc (renderer) | resultado-guardado |
+| 7677 | ipc (renderer) | producto-guardado |
+| 7685 | ipc (renderer) | eliminar-producto |
+| 7688 | ipc (renderer) | producto-eliminado |
+| 7691 | ipc (renderer) | obtener-productos |
+| 7697 | ipc (renderer) | resultado-usuario |
+| 7704 | ipc (renderer) | obtener-usuarios |
+| 7712 | ipc (renderer) | lista-de-ordenes |
+| 7944 | ipc (renderer) | obtener-accesorios-orden |
+| 7947 | ipc (renderer) | accesorios-de-la-orden |
+| 7961 | ipc (renderer) | asignar-tecnico-orden |
+| 7964 | ipc (renderer) | lista-de-productos |
+| 8100 | ipc (renderer) | registrar-venta-desktop |
+| 8178 | ipc (renderer) | imprimir-documento |
+| 8198 | ipc (renderer) | imprimir-documento |
+| 8202 | ipc (renderer) | venta-desktop-resultado |
+| 8210 | ipc (renderer) | obtener-productos |
+| 8232 | ipc (renderer) | subcategorias-custom-lista |
+| 8245 | ipc (renderer) | obtener-datos-reporte |
+| 8281 | ipc (renderer) | datos-reporte |
+| 8419 | ipc (renderer) | registrar-gasto |
+| 8427 | ipc (renderer) | gasto-registrado |
+| 8431 | ipc (renderer) | obtener-datos-reporte |
+| 8438 | ipc (renderer) | eliminar-gasto |
+| 8441 | ipc (renderer) | gasto-eliminado |
+| 8444 | ipc (renderer) | obtener-datos-reporte |
+| 8456 | ipc (renderer) | exportar-reporte-excel |
+| 8459 | ipc (renderer) | reporte-excel-generado |
+| 8480 | ipc (renderer) | exportar-inventario-excel |
+| 8483 | ipc (renderer) | exportar-inventario-excel-res |
+| 8497 | ipc (renderer) | obtener-cierre-dia |
+| 8502 | ipc (renderer) | obtener-cierre-dia |
+| 8506 | ipc (renderer) | cierre-dia-datos |
+| 8905 | ipc (renderer) | obtener-top-ventas |
+| 8949 | ipc (renderer) | top-ventas-data |
+| 8980 | ipc (renderer) | ia-recepcion |
+| 8984 | ipc (renderer) | respuesta-ia-recepcion |
+| 9002 | ipc (renderer) | datos-crm |
+| 9018 | ipc (renderer) | lista-de-clientes |
+| 9060 | ipc (renderer) | lista-de-tecnicos |
+| 9085 | ipc (renderer) | tecnico-asignado |
+| 9088 | ipc (renderer) | obtener-ordenes |
+| 9109 | ipc (renderer) | crear-tienda |
+| 9112 | ipc (renderer) | tienda-creada |
+| 9116 | ipc (renderer) | obtener-tiendas |
+| 9122 | ipc (renderer) | lista-de-tiendas |
+| 9188 | ipc (renderer) | obtener-productos |
+| 9195 | ipc (renderer) | crear-tienda |
+| 9205 | ipc (renderer) | guardar-datos-empresa |
+| 9209 | ipc (renderer) | asignar-tienda-usuario |
+| 9212 | ipc (renderer) | tienda-asignada |
+| 9213 | ipc (renderer) | obtener-usuarios |
+| 9246 | ipc (renderer) | lista-de-usuarios |
+| 9251 | ipc (renderer) | cambiar-estado-usuario |
+| 9253 | ipc (renderer) | resultado-cambio-estado |
+| 9259 | ipc (renderer) | actualizar-estado-orden |
+| 9276 | ipc (renderer) | orden-actualizada |
+| 9278 | ipc (renderer) | obtener-ordenes |
+| 9326 | ipc (renderer) | resolver-pedido-accesorio |
+| 9329 | ipc (renderer) | pedidos-accesorios-pendientes |
+| 9331 | ipc (renderer) | resultado-pedido-accesorio |
+| 9334 | ipc (renderer) | obtener-ordenes |
+| 9338 | ipc (renderer) | listar-pedidos-accesorios-pendientes |
+| 9342 | ipc (renderer) | listar-pedidos-accesorios-pendientes |
+| 9669 | ipc (renderer) | obtener-estado-plan |
+| 9672 | ipc (renderer) | estado-plan-respuesta |
+| 9703 | ipc (renderer) | guardar-datos-empresa |
+| 9706 | ipc (renderer) | resultado-datos-empresa |
+| 9711 | ipc (renderer) | obtener-productos |
+| 9739 | ipc (renderer) | registrar-nuevo-cliente-saas |
+| 9747 | ipc (renderer) | registro-saas-respuesta |
+| 9762 | ipc (renderer) | crear-codigo-automatico |
+| 9764 | ipc (renderer) | crear-codigo-automatico |
+| 9768 | ipc (renderer) | codigo-creado-exito |
+| 9912 | ipc (renderer) | emitir-factura-saas |
+| 10157 | ipc (renderer) | factura-emitida-error |
+| 10289 | ipc (renderer) | factura-emitida-exito |
+| 10362 | ipc (renderer) | imprimir-documento |
+| 10517 | ipc (renderer) | imprimir-documento |
+| 10627 | ipc (renderer) | guardar-datos-empresa |
+| 10632 | ipc (renderer) | imprimir-documento |
+| 10640 | ipc (renderer) | documento-impreso |
+| 10697 | ipc (renderer) | buscar-stock-tecnico |
+| 10700 | ipc (renderer) | resultados-stock-tecnico |
+| 10742 | ipc (renderer) | usar-repuesto-lab |
+| 10752 | ipc (renderer) | repuesto-usado-lab |
+| 10913 | ipc (renderer) | registrar-repuesto-externo |
+| 10924 | ipc (renderer) | repuesto-externo-registrado |
+| 10960 | ipc (renderer) | agregar-cobro-adicional |
+| 10963 | ipc (renderer) | cobro-adicional-agregado |
+| 10970 | ipc (renderer) | obtener-ordenes |
+| 10979 | ipc (renderer) | obtener-compras-externas-dia |
+| 10982 | ipc (renderer) | compras-externas-dia |
+| 11038 | ipc (renderer) | buscar-orden-id |
+| 11043 | ipc (renderer) | respuesta-orden-id |
+| 11476 | ipc (renderer) | borrar-pieza-modelo |
+| 11506 | ipc (renderer) | renombrar-pieza-modelo |
+| 11976 | ipc (renderer) | guardar-foto-pieza-cache |
+| 11977 | ipc (renderer) | subir-foto-pieza |
+| 12125 | ipc (renderer) | leer-fotos-pieza-cache-modelo |
+| 12132 | ipc (renderer) | buscar-fotos-modelo |
+| 12143 | ipc (renderer) | guardar-foto-pieza-cache |
+| 12239 | ipc (renderer) | sugerencias-nombres-pieza |
+| 12470 | ipc (renderer) | guardar-foto-pieza-cache |
+| 12486 | ipc (renderer) | subir-foto-pieza |
+| 12511 | ipc (renderer) | estadisticas-fallas-modelo |
+| 12530 | ipc (renderer) | historial-modelo-taller |
+| 12550 | ipc (renderer) | listar-modelos-con-fotos |
+| 12601 | ipc (renderer) | buscar-piezas-similares |
+| 12622 | ipc (renderer) | reportar-pieza-modelo |
+| 12623 | ipc (renderer) | reportar-pieza-modelo |
+| 12638 | ipc (renderer) | buscar-fotos-modelo |
+| 12655 | ipc (renderer) | buscar-fotos-modelo |
+| 12679 | ipc (renderer) | imprimir-documento |
+| 12682 | ipc (renderer) | documento-impreso |
+| 12742 | ipc (renderer) | transcribir-audio-pieza |
+| 12797 | ipc (renderer) | actualizar-bitacora-estado |
+| 12824 | ipc (renderer) | abrir-ambicion |
+| 12830 | ipc (renderer) | ambicion-bloqueado |
+| 13128 | ipc (renderer) | listar-fuentes-pantalla |
+| 13217 | ipc (renderer) | elegir-fuente-pantalla |
+| 13411 | ipc (renderer) | guardar-grabacion |
+| 13465 | ipc (renderer) | actualizar-modo-transmision |
+| 13492 | ipc (renderer) | actualizar-modo-transmision |
+| 13579 | ipc (renderer) | ambicion-resultado |
+| 13595 | ipc (renderer) | abrir-log-ambicion |
+| 13605 | ipc (renderer) | bitacora-actualizada |
+| 13609 | ipc (renderer) | obtener-ordenes |
+| 13972 | ipc (renderer) | diagnostico-placa-ia |
+| 13992 | ipc (renderer) | diagnostico-placa-resultado |
+| 14124 | ipc (renderer) | guardar-mi-perfil |
+| 14132 | ipc (renderer) | perfil-guardado-exito |
+| 14155 | ipc (renderer) | analizar-documento-ia |
+| 14718 | ipc (renderer) | respuesta-analisis-ia |
+| 14750 | ipc (renderer) | nuevo-producto-sql |
 | 14755 | ipc (renderer) | obtener-productos |
-| 14772 | ipc (renderer) | ia-laboratorio |
-| 14775 | ipc (renderer) | respuesta-ia-laboratorio |
-| 14794 | ipc (renderer) | busqueda-global |
-| 14841 | ipc (renderer) | resultados-busqueda-global |
-| 14907 | ipc (renderer) | cerrar-sesion-token |
-| 14933 | ipc (renderer) | generar-resumen-financiero |
-| 14936 | ipc (renderer) | respuesta-resumen-financiero |
-| 14957 | ipc (renderer) | marcar-asistencia-manual |
-| 14964 | ipc (renderer) | registrar-salida-manual |
-| 14973 | ipc (renderer) | asistencia-respuesta |
-| 14989 | ipc (renderer) | salida-respuesta |
-| 15005 | ipc (renderer) | salida-respuesta |
-| 15239 | ipc (renderer) | sincronizar-password-recuperada |
-| 15295 | ipc (renderer) | cambiar-mi-password |
-| 15298 | ipc (renderer) | cambiar-mi-password-respuesta |
-| 15393 | ipc (renderer) | verificar-2fa |
-| 15398 | ipc (renderer) | marcas-modelos-respuesta |
-| 15435 | ipc (renderer) | modelos-almacen-respuesta |
-| 15484 | ipc (renderer) | obtener-modelos-almacen |
-| 15564 | ipc (renderer) | obtener-marcas-modelos |
-| 15702 | ipc (renderer) | agregar-modelo-nuevo |
-| 15708 | ipc (renderer) | proponer-modelo |
-| 15807 | ipc (renderer) | agregar-subcategoria-custom |
-| 15874 | ipc (renderer) | lista-grupos-compatibilidad |
-| 15879 | ipc (renderer) | grupo-compatibilidad-guardado |
-| 15895 | ipc (renderer) | obtener-grupos-compatibilidad |
-| 15896 | ipc (renderer) | obtener-productos |
-| 15908 | ipc (renderer) | obtener-grupos-compatibilidad |
-| 15909 | ipc (renderer) | obtener-productos |
-| 15919 | ipc (renderer) | grupo-compatibilidad-eliminado |
-| 15922 | ipc (renderer) | obtener-grupos-compatibilidad |
-| 15923 | ipc (renderer) | obtener-productos |
-| 15929 | ipc (renderer) | producto-vinculado-a-grupo |
-| 15932 | ipc (renderer) | obtener-grupos-compatibilidad |
-| 15933 | ipc (renderer) | obtener-productos |
-| 16090 | ipc (renderer) | actualizar-grupo-compatibilidad |
-| 16092 | ipc (renderer) | crear-grupo-compatibilidad |
-| 16194 | ipc (renderer) | analizar-compatibilidad-archivo |
-| 16197 | ipc (renderer) | respuesta-analisis-compatibilidad |
-| 16323 | ipc (renderer) | crear-grupo-compatibilidad |
-| 16338 | ipc (renderer) | eliminar-grupo-compatibilidad |
-| 16715 | ipc (renderer) | obtener-historial-producto |
-| 16831 | ipc (renderer) | subir-foto-producto |
-| 16850 | ipc (renderer) | actualizar-producto-detalle |
-| 16902 | ipc (renderer) | ajustar-stock-manual |
-| 16972 | ipc (renderer) | obtener-proveedores-db |
-| 16976 | ipc (renderer) | proveedores-db-respuesta |
-| 17049 | ipc (renderer) | guardar-proveedor-db |
-| 17072 | ipc (renderer) | eliminar-proveedor-db |
-| 17080 | ipc (renderer) | modelo-propuesto |
-| 17095 | ipc (renderer) | obtener-panel-licencias |
-| 17103 | ipc (renderer) | panel-licencias-respuesta |
-| 17161 | ipc (renderer) | actualizar-licencia |
-| 17170 | ipc (renderer) | actualizar-licencia |
-| 17174 | ipc (renderer) | borrar-codigo-licencia |
-| 17177 | ipc (renderer) | licencia-actualizada |
-| 17193 | ipc (renderer) | obtener-modelos-pendientes |
-| 17196 | ipc (renderer) | modelos-pendientes-respuesta |
-| 17255 | ipc (renderer) | resolver-modelo |
-| 17258 | ipc (renderer) | modelo-resuelto |
-| 17268 | ipc (renderer) | obtener-resellers-admin |
-| 17272 | ipc (renderer) | resellers-admin-respuesta |
-| 17305 | ipc (renderer) | guardar-reseller-respuesta |
-| 17315 | ipc (renderer) | eliminar-reseller-respuesta |
-| 17367 | ipc (renderer) | guardar-reseller-admin |
-| 17372 | ipc (renderer) | eliminar-reseller-admin |
-| 17605 | ipc (renderer) | pedir-version |
-| 17608 | ipc (renderer) | recibir-version |
-| 17616 | ipc (renderer) | abrir-pagina-descarga |
-| 17626 | ipc (renderer) | instalar-actualizacion-ahora |
-| 17629 | ipc (renderer) | actualizacion-disponible |
-| 17638 | ipc (renderer) | actualizacion-lista |
-| 17648 | ipc (renderer) | actualizacion-no-disponible |
+| 14885 | ipc (renderer) | preview-excel-inventario |
+| 15068 | ipc (renderer) | preview-excel-resultado |
+| 15121 | ipc (renderer) | importar-excel-inventario |
+| 15124 | ipc (renderer) | resultado-importacion-excel |
+| 15131 | ipc (renderer) | obtener-productos |
+| 15148 | ipc (renderer) | ia-laboratorio |
+| 15151 | ipc (renderer) | respuesta-ia-laboratorio |
+| 15170 | ipc (renderer) | busqueda-global |
+| 15217 | ipc (renderer) | resultados-busqueda-global |
+| 15283 | ipc (renderer) | cerrar-sesion-token |
+| 15309 | ipc (renderer) | generar-resumen-financiero |
+| 15312 | ipc (renderer) | respuesta-resumen-financiero |
+| 15333 | ipc (renderer) | marcar-asistencia-manual |
+| 15340 | ipc (renderer) | registrar-salida-manual |
+| 15349 | ipc (renderer) | asistencia-respuesta |
+| 15365 | ipc (renderer) | salida-respuesta |
+| 15381 | ipc (renderer) | salida-respuesta |
+| 15615 | ipc (renderer) | sincronizar-password-recuperada |
+| 15671 | ipc (renderer) | cambiar-mi-password |
+| 15674 | ipc (renderer) | cambiar-mi-password-respuesta |
+| 15769 | ipc (renderer) | verificar-2fa |
+| 15774 | ipc (renderer) | marcas-modelos-respuesta |
+| 15811 | ipc (renderer) | modelos-almacen-respuesta |
+| 15860 | ipc (renderer) | obtener-modelos-almacen |
+| 15940 | ipc (renderer) | obtener-marcas-modelos |
+| 16093 | ipc (renderer) | agregar-modelo-nuevo |
+| 16099 | ipc (renderer) | proponer-modelo |
+| 16198 | ipc (renderer) | agregar-subcategoria-custom |
+| 16265 | ipc (renderer) | lista-grupos-compatibilidad |
+| 16270 | ipc (renderer) | grupo-compatibilidad-guardado |
+| 16286 | ipc (renderer) | obtener-grupos-compatibilidad |
+| 16287 | ipc (renderer) | obtener-productos |
+| 16299 | ipc (renderer) | obtener-grupos-compatibilidad |
+| 16300 | ipc (renderer) | obtener-productos |
+| 16310 | ipc (renderer) | grupo-compatibilidad-eliminado |
+| 16313 | ipc (renderer) | obtener-grupos-compatibilidad |
+| 16314 | ipc (renderer) | obtener-productos |
+| 16320 | ipc (renderer) | producto-vinculado-a-grupo |
+| 16323 | ipc (renderer) | obtener-grupos-compatibilidad |
+| 16324 | ipc (renderer) | obtener-productos |
+| 16481 | ipc (renderer) | actualizar-grupo-compatibilidad |
+| 16483 | ipc (renderer) | crear-grupo-compatibilidad |
+| 16585 | ipc (renderer) | analizar-compatibilidad-archivo |
+| 16588 | ipc (renderer) | respuesta-analisis-compatibilidad |
+| 16714 | ipc (renderer) | crear-grupo-compatibilidad |
+| 16729 | ipc (renderer) | eliminar-grupo-compatibilidad |
+| 17113 | ipc (renderer) | obtener-historial-producto |
+| 17229 | ipc (renderer) | subir-foto-producto |
+| 17248 | ipc (renderer) | actualizar-producto-detalle |
+| 17300 | ipc (renderer) | ajustar-stock-manual |
+| 17370 | ipc (renderer) | obtener-proveedores-db |
+| 17374 | ipc (renderer) | proveedores-db-respuesta |
+| 17447 | ipc (renderer) | guardar-proveedor-db |
+| 17470 | ipc (renderer) | eliminar-proveedor-db |
+| 17478 | ipc (renderer) | modelo-propuesto |
+| 17493 | ipc (renderer) | obtener-panel-licencias |
+| 17501 | ipc (renderer) | panel-licencias-respuesta |
+| 17559 | ipc (renderer) | actualizar-licencia |
+| 17568 | ipc (renderer) | actualizar-licencia |
+| 17572 | ipc (renderer) | borrar-codigo-licencia |
+| 17575 | ipc (renderer) | licencia-actualizada |
+| 17591 | ipc (renderer) | obtener-modelos-pendientes |
+| 17594 | ipc (renderer) | modelos-pendientes-respuesta |
+| 17653 | ipc (renderer) | resolver-modelo |
+| 17656 | ipc (renderer) | modelo-resuelto |
+| 17666 | ipc (renderer) | obtener-resellers-admin |
+| 17670 | ipc (renderer) | resellers-admin-respuesta |
+| 17703 | ipc (renderer) | guardar-reseller-respuesta |
+| 17713 | ipc (renderer) | eliminar-reseller-respuesta |
+| 17765 | ipc (renderer) | guardar-reseller-admin |
+| 17770 | ipc (renderer) | eliminar-reseller-admin |
+| 18003 | ipc (renderer) | pedir-version |
+| 18006 | ipc (renderer) | recibir-version |
+| 18014 | ipc (renderer) | abrir-pagina-descarga |
+| 18024 | ipc (renderer) | instalar-actualizacion-ahora |
+| 18027 | ipc (renderer) | actualizacion-disponible |
+| 18036 | ipc (renderer) | actualizacion-lista |
+| 18046 | ipc (renderer) | actualizacion-no-disponible |
 
 
 # main.js
@@ -1015,240 +1043,251 @@ y lee solo ese rango del archivo real con Read (offset/limit).
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 29 | seccion | SESIÓN DE SUPABASE AUTH (paso previo a sacar la service_role del instalador) |
-| 96 | seccion | CANDADO DE LANZAMIENTO DE AMBICION |
-| 166 | seccion | MONITOR DE ACTIVIDAD Y CAJA DE ERRORES (soporte, solo casa matriz) |
-| 266 | seccion | MONITOR DE ACTIVIDAD Y ERRORES: PANEL (solo casa matriz, ve TODAS las empresas) |
-| 331 | seccion | CAPTURA DE PANTALLA PARA GRABAR REPARACIONES |
-| 531 | seccion | CREAR CARPETAS FIRMWARE Y DUMP AL INICIAR (en userData: sobreviven actualizaciones) |
-| 548 | seccion | ABRIR CARPETAS FIRMWARE / DUMP |
-| 557 | seccion | GRABACIÓN DE REPARACIONES (pestaña Laboratorio) |
-| 651 | seccion | TRANSMISION EN VIVO: marcar/desmarcar una orden como "En Vivo" |
-| 674 | seccion | ABRIR CARPETA DE PLANTILLAS DE INVENTARIO (Excel para carga masiva) |
-| 681 | seccion | OBTENER MARCAS Y MODELOS DE DISPOSITIVOS |
-| 686 | seccion | AGREGAR MODELO NUEVO AL CATÁLOGO (cuando no existe uno que el usuario necesita) |
-| 702 | seccion | 2. LOGIN INTELIGENTE (FILTRA POR EMPRESA Y FECHA) |
-| 765 | seccion | 2.0B LOGIN AUTOMATICO CON TOKEN DE SESION RECORDADA |
-| 818 | seccion | 2.0C CERRAR SESIÓN RECORDADA (invalida el token guardado) |
-| 841 | seccion | 2.0D CAMBIO Y SINCRONIZACIÓN DE CONTRASEÑA DENTRO DE LA APP |
-| 927 | seccion | 2.1 VERIFICACIÓN DE 2FA (SEGUNDO PASO DE ACCESO) |
-| 1024 | seccion | 3. CLIENTES (SOLO DE MI EMPRESA) |
-| 1141 | seccion | MI CATÁLOGO DE MODELOS: marcas y modelos deducidos del propio almacén |
-| 1236 | seccion | PORTERO 1: la forma del nombre |
-| 1269 | seccion | PORTERO 2: la IA |
-| 1329 | seccion | DIAGNÓSTICO DE PLACA |
-| 1607 | seccion | COLA DE APROBACIÓN (solo la casa matriz) |
-| 1660 | seccion | PROVEEDORES (PERSISTENCIA SEGURA EN SUPABASE + CONTROL DE FALLOS) |
-| 1699 | seccion | SUBIR FOTO PRODUCTO |
-| 1731 | seccion | HOLOGRAMA 3D: fotos reales de piezas por modelo de celular |
-| 2158 | seccion | 4. INVENTARIO (SOLO DE MI EMPRESA) |
-| 2221 | seccion | 4D. GRUPOS DE COMPATIBILIDAD DE MODELOS (micas/pantallas que comparten pieza y stock) |
-| 2411 | seccion | 4A. SUBCATEGORÍAS PERSONALIZADAS (editables por el usuario, ej. tipos de Micas) |
-| 2441 | seccion | 4B. IMPORTACIÓN DESDE EXCEL - PREVIEW |
-| 2454 | seccion | TERCERA VÍA DE MATCHING: por grupo de compatibilidad |
-| 2475 | seccion | LOGICA DE SUBCATEGORIAS PARA EXCEL |
-| 2597 | seccion | 4C. IMPORTACIÓN DESDE EXCEL - EJECUTAR UPSERT ADITIVO |
-| 2808 | seccion | 4D. HISTORIAL DE PRODUCTO |
-| 2867 | seccion | 5. ORDENES/TALLER (SOLO DE MI EMPRESA) |
-| 2929 | seccion | 6. REPORTES (SUMA SOLO EL DINERO DE MI EMPRESA) |
-| 3098 | seccion | 6b. GASTOS OPERATIVOS (alquiler, sueldos, luz, etc. — migración 008) |
-| 3132 | seccion | 6b-bis. DATOS PARA EXPORTAR EL REPORTE A EXCEL (formato de la plantilla del dueño) |
-| 3277 | seccion | EXPORTAR INVENTARIO ACTUAL DE PRODUCTOS A EXCEL (.XLSX) |
-| 3520 | seccion | 6b-ter. MÁS VENDIDOS por categoría (ventas del POS del período elegido) |
-| 3622 | seccion | 6c. CIERRE DEL DÍA UNIFICADO (FASE 6 del plan finanzas — el "libro de caja") |
-| 3714 | seccion | REPORTE AL DUEÑO DETALLADO |
-| 3967 | seccion | 6d. TIENDAS (sucursales) — asignación de personal por tienda |
-| 4008 | seccion | 7. GESTIÓN DE USUARIOS (SOLO DE MI EMPRESA) |
-| 4066 | seccion | 7.1 CAMBIAR ESTADO DE USUARIO (Activar/Desactivar) |
-| 4092 | seccion | 8. ESTADO DEL PLAN (Para el Dashboard de Licencias) |
-| 4130 | seccion | 9. CONFIGURACIÓN DE EMPRESA |
-| 4175 | seccion | 10. GENERADOR AUTOMÁTICO DE LICENCIAS (SÓLO ADMIN) |
-| 4209 | seccion | 10B. PANEL DE LICENCIAS (solo casa matriz) |
-| 4253 | seccion | 11. REGISTRO SAAS CON VALIDACIÓN DE LICENCIA Y FECHA |
-| 4280 | seccion | 12. MÓDULO DE FACTURACIÓN AUTOMÁTICA |
-| 4361 | seccion | 13. ACTUALIZAR PERFIL DE USUARIO |
-| 4383 | seccion | 14. MÓDULOS DE IA (Gemini y OpenAI) |
-| 4434 | seccion | 14B. IMPORTAR GRUPOS DE COMPATIBILIDAD DESDE PDF O IMAGEN (Fase 5) |
-| 4636 | seccion | 15. BÚSQUEDAS |
-| 4788 | seccion | VENTA RÁPIDA DE ESCRITORIO (POS para cualquier rol) |
-| 4954 | seccion | REPUESTO EXTERNO (traído de otro proveedor porque no había en stock) |
-| 5029 | seccion | COBRO ADICIONAL: otra falla / trabajo extra hallado durante la reparación |
-| 5099 | seccion | IMPRESIÓN DE COMPROBANTES |
-| 5168 | seccion | 16. MÓDULO DE ASISTENCIA MANUAL |
-| 5190 | seccion | HANDLER: Cargar historial de facturas |
-| 5200 | seccion | MÓDULO DE DEVOLUCIONES (cliente devuelve un producto vendido) |
-| 5343 | seccion | HANDLER: Análisis CRM (clientes inactivos) |
-| 5356 | seccion | HANDLER: Buscar orden por ID (para el Laboratorio) |
-| 5367 | seccion | HANDLER: Guardar bitácora y cambiar estado |
-| 5401 | seccion | HANDLER: Accesorios ya agregados a una orden (para el Detalle de la orden) |
-| 5414 | seccion | HANDLER: Cambiar estado de una orden |
-| 5440 | seccion | PEDIDOS DE ACCESORIOS (creados por el cliente desde el tracking web) |
-| 5517 | seccion | HANDLER: Listar usuarios |
-| 5527 | seccion | HANDLER: Gestión de Resellers (Global, solo super admin) |
-| 5602 | seccion | CIERRE |
+| 31 | seccion | SESIÓN DE SUPABASE AUTH (paso previo a sacar la service_role del instalador) |
+| 95 | seccion | CONTROL DE 1 PC POR USUARIO, MÁXIMO 2 CAMBIOS Y SESIÓN ÚNICA SIMULTÁNEA |
+| 285 | seccion | CANDADO DE LANZAMIENTO DE AMBICION |
+| 355 | seccion | MONITOR DE ACTIVIDAD Y CAJA DE ERRORES (soporte, solo casa matriz) |
+| 457 | seccion | MONITOR DE ACTIVIDAD Y ERRORES: PANEL (solo casa matriz, ve TODAS las empresas) |
+| 522 | seccion | CAPTURA DE PANTALLA PARA GRABAR REPARACIONES |
+| 782 | seccion | CREAR CARPETAS FIRMWARE Y DUMP AL INICIAR (en userData: sobreviven actualizaciones) |
+| 799 | seccion | ABRIR CARPETAS FIRMWARE / DUMP |
+| 808 | seccion | GRABACIÓN DE REPARACIONES (pestaña Laboratorio) |
+| 902 | seccion | TRANSMISION EN VIVO: marcar/desmarcar una orden como "En Vivo" |
+| 925 | seccion | ABRIR CARPETA DE PLANTILLAS DE INVENTARIO (Excel para carga masiva) |
+| 932 | seccion | OBTENER MARCAS Y MODELOS DE DISPOSITIVOS |
+| 937 | seccion | AGREGAR MODELO NUEVO AL CATÁLOGO (cuando no existe uno que el usuario necesita) |
+| 953 | seccion | 2. LOGIN INTELIGENTE (FILTRA POR EMPRESA Y FECHA) |
+| 1038 | seccion | 2.0B LOGIN AUTOMATICO CON TOKEN DE SESION RECORDADA |
+| 1109 | seccion | 2.0C CERRAR SESIÓN RECORDADA (invalida el token guardado) |
+| 1135 | seccion | 2.0D CAMBIO Y SINCRONIZACIÓN DE CONTRASEÑA DENTRO DE LA APP |
+| 1221 | seccion | 2.1 VERIFICACIÓN DE 2FA (SEGUNDO PASO DE ACCESO) |
+| 1318 | seccion | 3. CLIENTES (SOLO DE MI EMPRESA) |
+| 1439 | seccion | MI CATÁLOGO DE MODELOS: marcas y modelos deducidos del propio almacén |
+| 1534 | seccion | PORTERO 1: la forma del nombre |
+| 1567 | seccion | PORTERO 2: la IA |
+| 1627 | seccion | DIAGNÓSTICO DE PLACA |
+| 1905 | seccion | COLA DE APROBACIÓN (solo la casa matriz) |
+| 1958 | seccion | PROVEEDORES (PERSISTENCIA SEGURA EN SUPABASE + CONTROL DE FALLOS) |
+| 1997 | seccion | SUBIR FOTO PRODUCTO |
+| 2029 | seccion | HOLOGRAMA 3D: fotos reales de piezas por modelo de celular |
+| 2456 | seccion | 4. INVENTARIO (SOLO DE MI EMPRESA) |
+| 2550 | seccion | 4D. GRUPOS DE COMPATIBILIDAD DE MODELOS (micas/pantallas que comparten pieza y stock) |
+| 2740 | seccion | 4A. SUBCATEGORÍAS PERSONALIZADAS (editables por el usuario, ej. tipos de Micas) |
+| 2770 | seccion | 4B. IMPORTACIÓN DESDE EXCEL - PREVIEW |
+| 2783 | seccion | TERCERA VÍA DE MATCHING: por grupo de compatibilidad |
+| 2804 | seccion | LOGICA DE SUBCATEGORIAS PARA EXCEL |
+| 2926 | seccion | 4C. IMPORTACIÓN DESDE EXCEL - EJECUTAR UPSERT ADITIVO |
+| 3144 | seccion | 4D. HISTORIAL DE PRODUCTO |
+| 3203 | seccion | 5. ORDENES/TALLER (SOLO DE MI EMPRESA) |
+| 3265 | seccion | 6. REPORTES (SUMA SOLO EL DINERO DE MI EMPRESA) |
+| 3434 | seccion | 6b. GASTOS OPERATIVOS (alquiler, sueldos, luz, etc. — migración 008) |
+| 3468 | seccion | 6b-bis. DATOS PARA EXPORTAR EL REPORTE A EXCEL (formato de la plantilla del dueño) |
+| 3613 | seccion | EXPORTAR INVENTARIO ACTUAL DE PRODUCTOS A EXCEL (.XLSX) |
+| 3856 | seccion | 6b-ter. MÁS VENDIDOS por categoría (ventas del POS del período elegido) |
+| 3958 | seccion | 6c. CIERRE DEL DÍA UNIFICADO (FASE 6 del plan finanzas — el "libro de caja") |
+| 4050 | seccion | REPORTE AL DUEÑO DETALLADO |
+| 4303 | seccion | 6d. TIENDAS (sucursales) — asignación de personal por tienda |
+| 4344 | seccion | 7. GESTIÓN DE USUARIOS (SOLO DE MI EMPRESA) |
+| 4405 | seccion | 7.1 CAMBIAR ESTADO DE USUARIO (Activar/Desactivar) |
+| 4431 | seccion | 8. ESTADO DEL PLAN (Para el Dashboard de Licencias) |
+| 4469 | seccion | 9. CONFIGURACIÓN DE EMPRESA |
+| 4540 | seccion | 10. GENERADOR AUTOMÁTICO DE LICENCIAS (SÓLO ADMIN) |
+| 4574 | seccion | 10B. PANEL DE LICENCIAS (solo casa matriz) |
+| 4618 | seccion | 11. REGISTRO SAAS CON VALIDACIÓN DE LICENCIA Y FECHA |
+| 4645 | seccion | 12. MÓDULO DE FACTURACIÓN AUTOMÁTICA |
+| 4726 | seccion | 13. ACTUALIZAR PERFIL DE USUARIO |
+| 4748 | seccion | 14. MÓDULOS DE IA (Gemini y OpenAI) |
+| 4799 | seccion | 14B. IMPORTAR GRUPOS DE COMPATIBILIDAD DESDE PDF O IMAGEN (Fase 5) |
+| 5001 | seccion | 15. BÚSQUEDAS |
+| 5153 | seccion | VENTA RÁPIDA DE ESCRITORIO (POS para cualquier rol) |
+| 5319 | seccion | REPUESTO EXTERNO (traído de otro proveedor porque no había en stock) |
+| 5394 | seccion | COBRO ADICIONAL: otra falla / trabajo extra hallado durante la reparación |
+| 5464 | seccion | IMPRESIÓN DE COMPROBANTES |
+| 5533 | seccion | 16. MÓDULO DE ASISTENCIA MANUAL |
+| 5577 | seccion | HANDLER: Cargar historial de facturas |
+| 5587 | seccion | MÓDULO DE DEVOLUCIONES (cliente devuelve un producto vendido) |
+| 5730 | seccion | HANDLER: Análisis CRM (clientes inactivos) |
+| 5743 | seccion | HANDLER: Buscar orden por ID (para el Laboratorio) |
+| 5754 | seccion | HANDLER: Guardar bitácora y cambiar estado |
+| 5788 | seccion | HANDLER: Accesorios ya agregados a una orden (para el Detalle de la orden) |
+| 5801 | seccion | HANDLER: Cambiar estado de una orden |
+| 5827 | seccion | PEDIDOS DE ACCESORIOS (creados por el cliente desde el tracking web) |
+| 5904 | seccion | HANDLER: Listar usuarios |
+| 5914 | seccion | HANDLER: Gestión de Resellers (Global, solo super admin) |
+| 5989 | seccion | CIERRE |
 
 
 ## main.js — ipc (main)
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 260 | ipc (main) | registrar-error-renderer |
-| 270 | ipc (main) | obtener-monitor-actividad |
-| 285 | ipc (main) | obtener-caja-errores |
-| 300 | ipc (main) | resolver-error-app |
-| 437 | ipc (main) | diagnostico-placa-ia |
-| 509 | ipc (main) | pedir-version |
-| 517 | ipc (main) | abrir-pagina-descarga |
-| 527 | ipc (main) | instalar-actualizacion-ahora |
-| 549 | ipc (main) | abrir-carpeta |
-| 569 | ipc (main) | listar-fuentes-pantalla |
-| 589 | ipc (main) | elegir-fuente-pantalla |
-| 592 | ipc (main) | guardar-grabacion |
-| 656 | ipc (main) | actualizar-modo-transmision |
-| 670 | ipc (main) | abrir-carpeta-grabaciones |
-| 675 | ipc (main) | abrir-carpeta-plantillas |
-| 682 | ipc (main) | obtener-marcas-modelos |
-| 687 | ipc (main) | agregar-modelo-nuevo |
-| 703 | ipc (main) | iniciar-sesion |
-| 766 | ipc (main) | iniciar-sesion-token |
-| 819 | ipc (main) | cerrar-sesion-token |
-| 842 | ipc (main) | cambiar-mi-password |
-| 896 | ipc (main) | sincronizar-password-recuperada |
-| 928 | ipc (main) | verificar-2fa |
-| 1025 | ipc (main) | guardar-cliente |
-| 1039 | ipc (main) | actualizar-cliente |
-| 1075 | ipc (main) | obtener-clientes |
-| 1090 | ipc (main) | buscar-clientes |
-| 1118 | ipc (main) | sugerir-stock-modelo |
-| 1496 | ipc (main) | obtener-modelos-almacen |
-| 1530 | ipc (main) | proponer-modelo |
-| 1614 | ipc (main) | obtener-modelos-pendientes |
-| 1640 | ipc (main) | resolver-modelo |
-| 1661 | ipc (main) | guardar-proveedor-db |
-| 1677 | ipc (main) | obtener-proveedores-db |
-| 1691 | ipc (main) | eliminar-proveedor-db |
-| 1700 | ipc (main) | subir-foto-producto |
-| 1759 | ipc (main) | subir-foto-pieza |
-| 1824 | ipc (main) | reportar-pieza-modelo |
-| 1857 | ipc (main) | estadisticas-fallas-modelo |
-| 1892 | ipc (main) | historial-modelo-taller |
-| 1912 | ipc (main) | renombrar-pieza-modelo |
-| 1933 | ipc (main) | borrar-pieza-modelo |
-| 1965 | ipc (main) | sugerencias-nombres-pieza |
-| 1989 | ipc (main) | transcribir-audio-pieza |
-| 2031 | ipc (main) | guardar-foto-pieza-cache |
-| 2051 | ipc (main) | leer-fotos-pieza-cache-modelo |
-| 2078 | ipc (main) | buscar-fotos-modelo |
-| 2109 | ipc (main) | buscar-piezas-similares |
-| 2132 | ipc (main) | listar-modelos-con-fotos |
-| 2159 | ipc (main) | nuevo-producto-sql |
-| 2191 | ipc (main) | obtener-productos |
-| 2204 | ipc (main) | eliminar-producto |
-| 2224 | ipc (main) | obtener-grupos-compatibilidad |
-| 2265 | ipc (main) | crear-grupo-compatibilidad |
-| 2326 | ipc (main) | actualizar-grupo-compatibilidad |
-| 2373 | ipc (main) | eliminar-grupo-compatibilidad |
-| 2389 | ipc (main) | vincular-producto-a-grupo |
-| 2412 | ipc (main) | obtener-subcategorias-custom |
-| 2429 | ipc (main) | agregar-subcategoria-custom |
-| 2442 | ipc (main) | preview-excel-inventario |
-| 2598 | ipc (main) | importar-excel-inventario |
-| 2809 | ipc (main) | obtener-historial-producto |
-| 2821 | ipc (main) | actualizar-producto-detalle |
-| 2837 | ipc (main) | ajustar-stock-manual |
-| 2868 | ipc (main) | guardar-orden |
-| 2891 | ipc (main) | obtener-ordenes |
-| 2905 | ipc (main) | obtener-tecnicos |
-| 2915 | ipc (main) | asignar-tecnico-orden |
-| 2937 | ipc (main) | obtener-datos-reporte |
-| 3099 | ipc (main) | registrar-gasto |
-| 3118 | ipc (main) | eliminar-gasto |
-| 3247 | ipc (main) | obtener-datos-export |
-| 3258 | ipc (main) | exportar-reporte-excel |
-| 3279 | ipc (main) | exportar-inventario-excel |
-| 3521 | ipc (main) | obtener-top-ventas |
-| 3626 | ipc (main) | obtener-cierre-dia |
-| 3968 | ipc (main) | obtener-tiendas |
-| 3980 | ipc (main) | crear-tienda |
-| 3994 | ipc (main) | asignar-tienda-usuario |
-| 4009 | ipc (main) | crear-usuario-nuevo |
-| 4067 | ipc (main) | cambiar-estado-usuario |
-| 4093 | ipc (main) | obtener-estado-plan |
-| 4131 | ipc (main) | guardar-datos-empresa |
-| 4156 | ipc (main) | pedir-datos-empresa |
-| 4176 | ipc (main) | crear-codigo-automatico |
-| 4213 | ipc (main) | obtener-panel-licencias |
-| 4224 | ipc (main) | actualizar-licencia |
-| 4241 | ipc (main) | borrar-codigo-licencia |
-| 4254 | ipc (main) | registrar-nuevo-cliente-saas |
-| 4281 | ipc (main) | emitir-factura-saas |
-| 4362 | ipc (main) | guardar-mi-perfil |
-| 4384 | ipc (main) | analizar-documento-ia |
-| 4444 | ipc (main) | analizar-compatibilidad-archivo |
-| 4487 | ipc (main) | ia-recepcion |
-| 4530 | ipc (main) | ia-laboratorio |
-| 4574 | ipc (main) | generar-resumen-financiero |
-| 4637 | ipc (main) | buscar-stock-tecnico |
-| 4668 | ipc (main) | abrir-ambicion |
-| 4780 | ipc (main) | abrir-log-ambicion |
-| 4792 | ipc (main) | registrar-venta-desktop |
-| 4868 | ipc (main) | usar-repuesto-lab |
-| 4957 | ipc (main) | registrar-repuesto-externo |
-| 5033 | ipc (main) | agregar-cobro-adicional |
-| 5077 | ipc (main) | obtener-compras-externas-dia |
-| 5103 | ipc (main) | imprimir-documento |
-| 5153 | ipc (main) | busqueda-global |
-| 5169 | ipc (main) | marcar-asistencia-manual |
-| 5191 | ipc (main) | obtener-facturas |
-| 5205 | ipc (main) | buscar-facturas-devolucion |
-| 5227 | ipc (main) | registrar-devolucion |
-| 5324 | ipc (main) | obtener-devoluciones |
-| 5344 | ipc (main) | analisis-crm |
-| 5357 | ipc (main) | buscar-orden-id |
-| 5368 | ipc (main) | actualizar-bitacora-estado |
-| 5402 | ipc (main) | obtener-accesorios-orden |
-| 5415 | ipc (main) | actualizar-estado-orden |
-| 5443 | ipc (main) | listar-pedidos-accesorios-pendientes |
-| 5454 | ipc (main) | resolver-pedido-accesorio |
-| 5518 | ipc (main) | obtener-usuarios |
-| 5528 | ipc (main) | obtener-resellers-admin |
-| 5543 | ipc (main) | guardar-reseller-admin |
-| 5585 | ipc (main) | eliminar-reseller-admin |
-| 5606 | ipc (main) | registrar-salida-manual |
+| 122 | ipc (main) | obtener-novedades |
+| 451 | ipc (main) | registrar-error-renderer |
+| 461 | ipc (main) | obtener-monitor-actividad |
+| 476 | ipc (main) | obtener-caja-errores |
+| 491 | ipc (main) | resolver-error-app |
+| 628 | ipc (main) | analizar-error-ia |
+| 688 | ipc (main) | diagnostico-placa-ia |
+| 760 | ipc (main) | pedir-version |
+| 768 | ipc (main) | abrir-pagina-descarga |
+| 778 | ipc (main) | instalar-actualizacion-ahora |
+| 800 | ipc (main) | abrir-carpeta |
+| 820 | ipc (main) | listar-fuentes-pantalla |
+| 840 | ipc (main) | elegir-fuente-pantalla |
+| 843 | ipc (main) | guardar-grabacion |
+| 907 | ipc (main) | actualizar-modo-transmision |
+| 921 | ipc (main) | abrir-carpeta-grabaciones |
+| 926 | ipc (main) | abrir-carpeta-plantillas |
+| 933 | ipc (main) | obtener-marcas-modelos |
+| 938 | ipc (main) | agregar-modelo-nuevo |
+| 954 | ipc (main) | iniciar-sesion |
+| 1039 | ipc (main) | iniciar-sesion-token |
+| 1110 | ipc (main) | cerrar-sesion-token |
+| 1136 | ipc (main) | cambiar-mi-password |
+| 1190 | ipc (main) | sincronizar-password-recuperada |
+| 1222 | ipc (main) | verificar-2fa |
+| 1319 | ipc (main) | guardar-cliente |
+| 1333 | ipc (main) | actualizar-cliente |
+| 1369 | ipc (main) | obtener-clientes |
+| 1384 | ipc (main) | buscar-clientes |
+| 1412 | ipc (main) | sugerir-stock-modelo |
+| 1794 | ipc (main) | obtener-modelos-almacen |
+| 1828 | ipc (main) | proponer-modelo |
+| 1912 | ipc (main) | obtener-modelos-pendientes |
+| 1938 | ipc (main) | resolver-modelo |
+| 1959 | ipc (main) | guardar-proveedor-db |
+| 1975 | ipc (main) | obtener-proveedores-db |
+| 1989 | ipc (main) | eliminar-proveedor-db |
+| 1998 | ipc (main) | subir-foto-producto |
+| 2057 | ipc (main) | subir-foto-pieza |
+| 2122 | ipc (main) | reportar-pieza-modelo |
+| 2155 | ipc (main) | estadisticas-fallas-modelo |
+| 2190 | ipc (main) | historial-modelo-taller |
+| 2210 | ipc (main) | renombrar-pieza-modelo |
+| 2231 | ipc (main) | borrar-pieza-modelo |
+| 2263 | ipc (main) | sugerencias-nombres-pieza |
+| 2287 | ipc (main) | transcribir-audio-pieza |
+| 2329 | ipc (main) | guardar-foto-pieza-cache |
+| 2349 | ipc (main) | leer-fotos-pieza-cache-modelo |
+| 2376 | ipc (main) | buscar-fotos-modelo |
+| 2407 | ipc (main) | buscar-piezas-similares |
+| 2430 | ipc (main) | listar-modelos-con-fotos |
+| 2457 | ipc (main) | nuevo-producto-sql |
+| 2500 | ipc (main) | obtener-productos |
+| 2533 | ipc (main) | eliminar-producto |
+| 2553 | ipc (main) | obtener-grupos-compatibilidad |
+| 2594 | ipc (main) | crear-grupo-compatibilidad |
+| 2655 | ipc (main) | actualizar-grupo-compatibilidad |
+| 2702 | ipc (main) | eliminar-grupo-compatibilidad |
+| 2718 | ipc (main) | vincular-producto-a-grupo |
+| 2741 | ipc (main) | obtener-subcategorias-custom |
+| 2758 | ipc (main) | agregar-subcategoria-custom |
+| 2771 | ipc (main) | preview-excel-inventario |
+| 2927 | ipc (main) | importar-excel-inventario |
+| 3145 | ipc (main) | obtener-historial-producto |
+| 3157 | ipc (main) | actualizar-producto-detalle |
+| 3173 | ipc (main) | ajustar-stock-manual |
+| 3204 | ipc (main) | guardar-orden |
+| 3227 | ipc (main) | obtener-ordenes |
+| 3241 | ipc (main) | obtener-tecnicos |
+| 3251 | ipc (main) | asignar-tecnico-orden |
+| 3273 | ipc (main) | obtener-datos-reporte |
+| 3435 | ipc (main) | registrar-gasto |
+| 3454 | ipc (main) | eliminar-gasto |
+| 3583 | ipc (main) | obtener-datos-export |
+| 3594 | ipc (main) | exportar-reporte-excel |
+| 3615 | ipc (main) | exportar-inventario-excel |
+| 3857 | ipc (main) | obtener-top-ventas |
+| 3962 | ipc (main) | obtener-cierre-dia |
+| 4304 | ipc (main) | obtener-tiendas |
+| 4316 | ipc (main) | crear-tienda |
+| 4330 | ipc (main) | asignar-tienda-usuario |
+| 4345 | ipc (main) | crear-usuario-nuevo |
+| 4406 | ipc (main) | cambiar-estado-usuario |
+| 4432 | ipc (main) | obtener-estado-plan |
+| 4470 | ipc (main) | guardar-datos-empresa |
+| 4518 | ipc (main) | pedir-datos-empresa |
+| 4541 | ipc (main) | crear-codigo-automatico |
+| 4578 | ipc (main) | obtener-panel-licencias |
+| 4589 | ipc (main) | actualizar-licencia |
+| 4606 | ipc (main) | borrar-codigo-licencia |
+| 4619 | ipc (main) | registrar-nuevo-cliente-saas |
+| 4646 | ipc (main) | emitir-factura-saas |
+| 4727 | ipc (main) | guardar-mi-perfil |
+| 4749 | ipc (main) | analizar-documento-ia |
+| 4809 | ipc (main) | analizar-compatibilidad-archivo |
+| 4852 | ipc (main) | ia-recepcion |
+| 4895 | ipc (main) | ia-laboratorio |
+| 4939 | ipc (main) | generar-resumen-financiero |
+| 5002 | ipc (main) | buscar-stock-tecnico |
+| 5033 | ipc (main) | abrir-ambicion |
+| 5145 | ipc (main) | abrir-log-ambicion |
+| 5157 | ipc (main) | registrar-venta-desktop |
+| 5233 | ipc (main) | usar-repuesto-lab |
+| 5322 | ipc (main) | registrar-repuesto-externo |
+| 5398 | ipc (main) | agregar-cobro-adicional |
+| 5442 | ipc (main) | obtener-compras-externas-dia |
+| 5468 | ipc (main) | imprimir-documento |
+| 5518 | ipc (main) | busqueda-global |
+| 5534 | ipc (main) | marcar-asistencia-manual |
+| 5555 | ipc (main) | obtener-monitor-jornada |
+| 5578 | ipc (main) | obtener-facturas |
+| 5592 | ipc (main) | buscar-facturas-devolucion |
+| 5614 | ipc (main) | registrar-devolucion |
+| 5711 | ipc (main) | obtener-devoluciones |
+| 5731 | ipc (main) | analisis-crm |
+| 5744 | ipc (main) | buscar-orden-id |
+| 5755 | ipc (main) | actualizar-bitacora-estado |
+| 5789 | ipc (main) | obtener-accesorios-orden |
+| 5802 | ipc (main) | actualizar-estado-orden |
+| 5830 | ipc (main) | listar-pedidos-accesorios-pendientes |
+| 5841 | ipc (main) | resolver-pedido-accesorio |
+| 5905 | ipc (main) | obtener-usuarios |
+| 5915 | ipc (main) | obtener-resellers-admin |
+| 5930 | ipc (main) | guardar-reseller-admin |
+| 5972 | ipc (main) | eliminar-reseller-admin |
+| 5997 | ipc (main) | registrar-salida-manual |
 
 
 ## main.js — funcion
 
 | Línea | Tipo | Nombre / Texto |
 |---|---|---|
-| 46 | funcion | guardarRefreshAuth |
-| 52 | funcion | leerRefreshAuth |
-| 59 | funcion | borrarRefreshAuth |
-| 63 | funcion | abrirSesionAuth |
-| 79 | funcion | emitirTokenSesion |
-| 103 | funcion | escribirTokenLanzamientoAmbicion |
-| 116 | funcion | rutaDevicesCacheUsuario |
-| 120 | funcion | cargarDevicesCache |
-| 142 | funcion | prepararPlantillasInventario |
-| 183 | funcion | resumirDetalleActividad |
-| 205 | funcion | registrarActividad |
-| 219 | funcion | registrarErrorApp |
-| 316 | funcion | createWindow |
-| 353 | funcion | esVersionMasNueva |
-| 562 | funcion | carpetaGrabaciones |
-| 1254 | funcion | validarFormatoModelo |
-| 1278 | funcion | distanciaEdicion |
-| 1297 | funcion | candidatosDelCatalogo |
-| 1403 | funcion | verificarModeloConIA |
-| 1449 | funcion | stockPorModeloDeEmpresa |
-| 1473 | funcion | sincronizarUsoModelos |
-| 2014 | funcion | holoCacheDir |
-| 2019 | funcion | holoManifestPath |
-| 2022 | funcion | holoLeerManifest |
-| 2025 | funcion | holoGuardarManifest |
-| 3135 | funcion | recolectarDatosExport |
-| 3300 | funcion | agregarHojaInventario |
-| 3400 | funcion | construirExcelReporte |
-| 4654 | funcion | copiarCarpetaRecursivo |
-| 5622 | funcion | registrarFeed |
+| 48 | funcion | guardarRefreshAuth |
+| 54 | funcion | leerRefreshAuth |
+| 61 | funcion | borrarRefreshAuth |
+| 65 | funcion | abrirSesionAuth |
+| 81 | funcion | emitirTokenSesion |
+| 103 | funcion | cargarContextoTiendaUsuario |
+| 154 | funcion | obtenerIdentidadPc |
+| 191 | funcion | esRpcPcNoDisponible |
+| 198 | funcion | validarYActivarPc |
+| 224 | funcion | detenerHeartbeatPc |
+| 231 | funcion | iniciarHeartbeatPc |
+| 270 | funcion | liberarSesionPcActual |
+| 292 | funcion | escribirTokenLanzamientoAmbicion |
+| 305 | funcion | rutaDevicesCacheUsuario |
+| 309 | funcion | cargarDevicesCache |
+| 331 | funcion | prepararPlantillasInventario |
+| 374 | funcion | resumirDetalleActividad |
+| 396 | funcion | registrarActividad |
+| 410 | funcion | registrarErrorApp |
+| 507 | funcion | createWindow |
+| 544 | funcion | esVersionMasNueva |
+| 813 | funcion | carpetaGrabaciones |
+| 1552 | funcion | validarFormatoModelo |
+| 1576 | funcion | distanciaEdicion |
+| 1595 | funcion | candidatosDelCatalogo |
+| 1701 | funcion | verificarModeloConIA |
+| 1747 | funcion | stockPorModeloDeEmpresa |
+| 1771 | funcion | sincronizarUsoModelos |
+| 2312 | funcion | holoCacheDir |
+| 2317 | funcion | holoManifestPath |
+| 2320 | funcion | holoLeerManifest |
+| 2323 | funcion | holoGuardarManifest |
+| 3471 | funcion | recolectarDatosExport |
+| 3636 | funcion | agregarHojaInventario |
+| 3736 | funcion | construirExcelReporte |
+| 5019 | funcion | copiarCarpetaRecursivo |
+| 6013 | funcion | registrarFeed |
 
